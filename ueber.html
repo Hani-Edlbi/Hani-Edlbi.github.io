@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Über mich – Hani Edlbi</title>
+<link rel="icon" href="bilder/logo-hell.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@200;300;500;800&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Inter:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="about">
+<header id="hdr"></header>
+<main>
+  <section class="ph">
+    <div class="bgimg"><img src="bilder/banner-berlin-hbf.jpg" alt=""></div>
+    <div class="txt">
+      <div class="eyebrow" data-en="About me · CV">Über mich · Lebenslauf</div>
+      <h1><span class="row"><span data-en="About">Über</span></span><span class="row"><span class="serif">Hani Edlbi</span></span></h1>
+      <p class="ph-sub" data-en="BIM architect · construction &amp; as-built planning · cost planning DIN 276 | 277 · ORCA AVA">BIM-Architekt · Ausführungs- &amp; Bestandsplanung · BKI-Kostenplaner DIN 276 | 277 · ORCA AVA</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="intro-grid">
+      <div class="clip parallax"><img src="bilder/profilbild.jpg" alt="Hani Edlbi"></div>
+      <div>
+        <div class="eyebrow" data-reveal data-en="Profile">Profil</div>
+        <p class="lead" data-reveal style="margin-top:20px" data-en="Architect with around six years of experience in international offices in Berlin, London and Dubai.">Architekt mit rund sechs Jahren Berufserfahrung in internationalen Büros in Berlin, London und Dubai.</p>
+        <p data-reveal style="line-height:1.8;color:var(--muted);font-size:17px" data-en="Focus on construction and as-built planning (HOAI 1–6), BIM modelling and coordination, especially for public infrastructure and building construction. Solid knowledge of openBIM, cost planning to DIN 276 and tendering, plus experience with 3D laser-scan data and CAD automation to speed up planning workflows.">Schwerpunkt auf der Ausführungs- und Bestandsplanung (HOAI LPH 1–6) sowie der BIM-Modellierung und Koordination, insbesondere bei öffentlichen Infrastrukturprojekten und im Hochbau. Fundierte Kenntnisse in openBIM, Kostenermittlung nach DIN 276 und AVA, ergänzt durch Erfahrung mit 3D-Laserscandaten und CAD-Automatisierung zur Optimierung von Planungsprozessen.</p>
+        <div class="facts-row" data-reveal>
+          <div><b>6+</b><span data-en="Years of experience">Jahre Erfahrung</span></div>
+          <div><b>3</b><span data-en="Countries worked in">Länder</span></div>
+          <div><b>C1</b><span data-en="German &amp; English">Deutsch &amp; Englisch</span></div>
+        </div>
+        <p data-reveal style="margin:0 0 24px;font-size:15px"><span style="color:var(--muted)">E-Mail&nbsp;&nbsp;</span><a href="mailto:hani.edlbi@gmail.com" style="color:var(--gold-l)">hani.edlbi@gmail.com</a><span style="color:var(--muted)">&nbsp;&nbsp;·&nbsp;&nbsp;</span><a href="https://www.linkedin.com/in/hani-edlbi" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+        <div class="btns" data-reveal><a href="#" class="btn gold" data-en="Download CV (PDF)">Lebenslauf herunterladen (PDF)</a><a href="kontakt.html" class="btn" data-en="Get in touch">Kontakt aufnehmen</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="section-title"><div><div class="eyebrow" data-en="Career">Werdegang</div><h2 data-reveal data-en="Experience &amp; education">Erfahrung &amp; Ausbildung</h2></div></div>
+    <div class="timeline" id="tl"><div class="tl-line"></div></div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="section-title"><div><div class="eyebrow" data-en="Skills">Kenntnisse</div><h2 data-reveal data-en="Tools &amp; standards">Werkzeuge &amp; Normen</h2></div></div>
+    <div class="skills" id="skills"></div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="section-title"><div><div class="eyebrow" data-en="Further training">Weiterbildung</div><h2 data-reveal data-en="Certificates">Zertifikate</h2></div><span class="count-label" data-en="References on request">Zeugnisse auf Anfrage</span></div>
+    <div class="courses" id="courses"></div>
+  </section>
+</main>
+<footer id="footer"></footer>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>
+function render(){
+  $("#tl").innerHTML = `<div class="tl-line"></div>` + CV.map(c=>`<div class="tl-item"><div class="when">${c.t}</div><div><h3>${c[LANG]}</h3><div class="org">${c.org}</div><p>${LANG==="de"?c.dde:c.den}</p></div></div>`).join("");
+  $("#skills").innerHTML = SKILLS.map(s=>`<div><h4>${s[LANG]}</h4><p>${s.v}</p></div>`).join("");
+  $("#courses").innerHTML = COURSES.map(c=>`<div><span>${c[LANG]}<br><small>${c.org}</small></span><small>${c.t}</small></div>`).join("");
+}
+render();
+window.onLang = ()=>{ render(); anim(); };
+applyLang();
+function anim(){
+  if(!MOTION) return;
+  gsap.to(".tl-line",{scaleY:1,ease:"none",scrollTrigger:{trigger:"#tl",start:"top 70%",end:"bottom 70%",scrub:true}});
+  gsap.utils.toArray(".tl-item, .skills div, .courses div").forEach(el=>gsap.from(el,{y:40,opacity:0,duration:1,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 90%"}}));
+  ScrollTrigger.refresh();
+}
+revealAll(); heroIntro(); anim();
+arrive();
+</script>
+</body>
+</html>

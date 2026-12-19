@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hani Edlbi – Architektur</title>
+<link rel="icon" href="bilder/logo-hell.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@200;300;500;800&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Inter:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+
+<div id="loader" aria-hidden="true">
+  <img src="bilder/logo-hell.png" alt="">
+  <div class="bar"><i></i></div>
+  <div class="count">000</div>
+</div>
+
+<header id="hdr"></header>
+
+<main>
+<section id="hero">
+  <div class="slides"></div>
+  <div class="hero-text">
+    <div class="eyebrow" data-en="BIM Architect · Berlin">BIM-Architekt · Berlin</div>
+    <h1><span class="row"><span><b>Hani Edlbi</b></span></span><span class="row"><span data-en="Architecture">Architektur</span></span></h1>
+    <div class="slide-caption" id="caption"></div>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<section id="welcome">
+  <div>
+    <div class="eyebrow" style="margin-bottom:22px" data-en="Welcome">Willkommen</div>
+    <h2><span data-en="Built ideas,">Gebaute Ideen,</span><span class="serif" data-en="precisely modelled">präzise modelliert</span></h2>
+    <p class="reveal-text split" data-en="Architect with around six years of experience in international offices in Berlin, London and Dubai. Focus on construction and as-built planning (HOAI 1–6), BIM modelling and coordination, especially for public infrastructure and building construction.">Architekt mit rund sechs Jahren Berufserfahrung in internationalen Büros in Berlin, London und Dubai. Schwerpunkt auf Ausführungs- und Bestandsplanung (HOAI LPH 1–6) sowie BIM-Modellierung und Koordination, insbesondere bei öffentlichen Infrastrukturprojekten und im Hochbau.</p>
+    <a href="ueber.html" class="link-line" data-en="More about me">Mehr über mich</a>
+  </div>
+  <div class="clip parallax"><img src="bilder/karten/02-berlin-hbf-entwaesserung.jpg" alt="Berlin Hauptbahnhof"></div>
+</section>
+
+<section id="fan">
+  <div class="fan-text">
+    <h2><span data-en="Explore">Entdecke</span><span class="serif" data-en="my projects">meine Projekte</span></h2>
+    <a href="projekte.html" class="link-line" data-en="17 projects · 5 disciplines">17 Projekte · 5 Bereiche</a>
+  </div>
+  <div class="fan-cards"></div>
+</section>
+
+<section id="cats"></section>
+
+<section id="work">
+  <div class="work-head">
+    <div><div class="eyebrow" style="margin-bottom:16px" data-en="All work">Alle Arbeiten</div><h2 data-en="Project index">Projektindex</h2></div>
+    <div class="filters" id="filters"></div>
+  </div>
+  <div class="h-wrap"><div class="h-track" id="track"></div></div>
+  <div class="progress"><i id="prog"></i></div>
+</section>
+
+<section id="stats">
+  <div><strong data-count="17">17</strong><span data-en="Projects">Projekte</span></div>
+  <div><strong data-count="6">6</strong><span data-en="Years of experience">Jahre Erfahrung</span></div>
+  <div><strong data-count="3">3</strong><span data-en="Offices: Berlin · London · Dubai">Büros: Berlin · London · Dubai</span></div>
+  <div><strong data-count="5">5</strong><span data-en="Disciplines">Bereiche</span></div>
+</section>
+
+<section id="about">
+  <div class="clip parallax"><img src="bilder/profilbild.jpg" alt="Hani Edlbi"></div>
+  <div>
+    <div class="eyebrow" style="margin-bottom:22px" data-en="About me" data-reveal>Über mich</div>
+    <h2 data-reveal data-en="From physical models in Damascus to BIM in Berlin.">Vom Modellbau in Damaskus zu BIM in Berlin.</h2>
+    <p data-reveal data-en="Revit, openBIM, DIN 276 and tendering, 3D laser scans and my own automation scripts: I connect design with precise data.">Revit, openBIM, DIN 276 und AVA, 3D-Laserscans und eigene Automatisierungsskripte: Ich verbinde Entwurf mit präzisen Daten.</p>
+    <div class="btns" data-reveal><a href="ueber.html" class="btn gold" data-en="About me &amp; CV">Über mich &amp; Lebenslauf</a><a href="portfolio.html" class="btn" data-en="Portfolio">Portfolio</a></div>
+  </div>
+</section>
+</main>
+
+<footer id="footer"></footer>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>
+const HERO = [
+ {img:"banner-berlin-hbf.jpg", de:"Berlin Hauptbahnhof", en:"Berlin Central Station"},
+ {img:"karten/01-ubahnhof-studentenstadt.jpg", de:"U-Bahnhof Studentenstadt · München", en:"Studentenstadt Metro Station · Munich"},
+ {img:"karten/10-waterfront-hotel.jpg", de:"Waterfront Hotel · Doha", en:"Waterfront Hotel · Doha"},
+ {img:"karten/12-lusail-plaza-towers.jpg", de:"Lusail Plaza Towers · Lusail", en:"Lusail Plaza Towers · Lusail"},
+ {img:"karten/06-das-hochhaus.jpg", de:"Das Hochhaus · Konzeptstudie", en:"The High-Rise · concept study"}
+];
+
+$(".slides").innerHTML = HERO.map((h,i)=>`<div class="slide${i?'':' on'}"><img src="bilder/${h.img}" alt=""></div>`).join("");
+$("#dots").innerHTML = HERO.map((h,i)=>`<button class="${i?'':'on'}" aria-label="Bild ${i+1}"></button>`).join("");
+const fanPicks = ["01","06","10","08","12","17","09"].map(n=>P.find(p=>p.no===n)).filter(Boolean);
+while(fanPicks.length<7 && P[fanPicks.length]) fanPicks.push(P[fanPicks.length]);
+$(".fan-cards").innerHTML = fanPicks.slice(0,7).map(p=>`<div class="fan-card"><img src="${img(p.cover)}" alt=""></div>`).join("");
+$("#cats").innerHTML = Object.entries(CATS).map(([k,c],i)=>`
+ <div class="cat" data-cat="${k}"><div class="bg"><img src="bilder/${c.img}" alt=""></div><div class="shade"></div>
+  <div class="inner"><div class="num">0${i+1} / 0${Object.keys(CATS).length}</div><h3 data-en="${c.en}">${c.de}</h3><p data-en="${c.sen}">${c.sde}</p>
+  <a class="btn" href="projekte.html?cat=${k}"><span data-en="View projects">Projekte ansehen</span> →</a></div></div>`).join("");
+$("#filters").innerHTML = `<button class="on" data-f="all" data-en="All">Alle</button>` + Object.entries(CATS).map(([k,c])=>`<button data-f="${k}" data-en="${c.en}">${c.de}</button>`).join("");
+function renderCards(){
+  $("#track").innerHTML = P.map(p=>`<a class="card" href="projekt.html?p=${p.id}" data-cat="${p.cat}"><div class="clip"><img src="${img(p.cover)}" alt="" loading="lazy"></div>
+   <div class="meta"><div><h4>${tr(p)}</h4><small>${p.ort!=="[…]"?p.ort+" · ":""}${metaOf(p)}</small></div><span class="no">${p.no}</span></div></a>`).join("")
+   + `<a class="card" href="projekte.html" style="display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;aspect-ratio:4/5;align-self:start"><span class="link-line">${LANG==="de"?"Alle Projekte":"All projects"}</span></a>`;
+}
+renderCards();
+function splitWords(el){ el.innerHTML = el.textContent.split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(" "); }
+
+// Hero slider
+let cur = 0, timer;
+function setCaption(i){ $("#caption").textContent = tr(HERO[i]); }
+function go(i){
+  const s=$$(".slide"), d=$$("#dots button");
+  s[cur].classList.remove("on"); d[cur].classList.remove("on");
+  cur=(i+HERO.length)%HERO.length;
+  s[cur].classList.add("on"); d[cur].classList.add("on");
+  if(MOTION) gsap.fromTo("#caption",{y:14,opacity:0},{y:0,opacity:1,duration:.8,ease:"power3.out"});
+  setCaption(cur);
+  clearInterval(timer); timer=setInterval(()=>go(cur+1),5500);
+}
+$$("#dots button").forEach((b,i)=>b.onclick=()=>go(i));
+setCaption(0); timer=setInterval(()=>go(cur+1),5500);
+
+// Filter for the horizontal strip
+let currentFilter="all";
+function applyFilter(f){
+  currentFilter=f;
+  $$("#filters button").forEach(b=>b.classList.toggle("on",b.dataset.f===f));
+  $$("#track .card[data-cat]").forEach(c=>c.classList.toggle("out", f!=="all" && c.dataset.cat!==f));
+  if(window.ScrollTrigger) ScrollTrigger.refresh();
+}
+$("#filters").onclick = e=>{ const b=e.target.closest("button"); if(!b) return;
+  applyFilter(b.dataset.f);
+  if(MOTION) gsap.from("#track .card:not(.out)",{opacity:0,y:40,stagger:.05,duration:.7,ease:"power3.out"});
+};
+
+// Language
+window.onLang = ()=>{ renderCards(); applyFilter(currentFilter); setCaption(cur); };
+applyLang();
+$$(".split").forEach(splitWords);
+const baseApply = window.applyLang;
+window.applyLang = ()=>{ baseApply(); $$(".split").forEach(splitWords); if(MOTION) wordTween(); };
+
+if(!MOTION){
+  $("#loader").remove();
+  $$(".reveal-text .w").forEach(w=>w.style.opacity=1);
+  $$(".fan-card").forEach((c,i)=>c.style.transform=`translate(${(i-3)*30}%,0) rotate(${(i-3)*6}deg)`);
+} else {
+// Loader -> hero intro
+if(window.lenis) lenis.stop();
+gsap.set(".hero-text h1 .row>span",{yPercent:110});
+gsap.set([".hero-text .eyebrow","#caption","#dots",".scroll-hint","#hdr"],{opacity:0});
+const counter={v:0};
+gsap.timeline()
+ .from("#loader img",{scale:.6,opacity:0,duration:.8,ease:"power3.out"})
+ .to("#loader .bar i",{scaleX:1,duration:1.4,ease:"power2.inOut"},"<")
+ .to(counter,{v:100,duration:1.4,ease:"power2.inOut",onUpdate:()=>$("#loader .count").textContent=String(Math.round(counter.v)).padStart(3,"0")},"<")
+ .to("#loader",{yPercent:-100,duration:1.1,ease:"expo.inOut"},"+=.15")
+ .from(".slide.on img",{scale:1.35,duration:2.2,ease:"expo.out"},"-=.7")
+ .to(".hero-text h1 .row>span",{yPercent:0,stagger:.12,duration:1.2,ease:"expo.out"},"-=1.8")
+ .to([".hero-text .eyebrow","#caption","#dots",".scroll-hint","#hdr"],{opacity:1,stagger:.08,duration:.8},"-=1")
+ .add(()=>{ $("#loader").remove(); if(window.lenis) lenis.start(); });
+
+gsap.to(".hero-text",{yPercent:-40,opacity:0,ease:"none",scrollTrigger:{trigger:"#hero",start:"top top",end:"bottom top",scrub:true}});
+gsap.to(".slides",{yPercent:20,ease:"none",scrollTrigger:{trigger:"#hero",start:"top top",end:"bottom top",scrub:true}});
+
+gsap.utils.toArray("#welcome h2, #fan h2, .work-head h2, #welcome .eyebrow, .work-head .eyebrow, .link-line").forEach(el=>{
+  gsap.from(el,{y:50,opacity:0,duration:1.1,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 88%"}});
+});
+window.wordTween=()=>{ gsap.to("#welcome .w",{opacity:1,stagger:.1,ease:"none",scrollTrigger:{trigger:"#welcome .reveal-text",start:"top 80%",end:"bottom 45%",scrub:true}}); };
+wordTween();
+revealAll();
+
+// Card fan
+const fan=gsap.utils.toArray(".fan-card");
+const spots=[[-78,-28,-14],[-30,-40,-6],[22,-34,7],[68,-20,15],[-55,30,9],[5,34,-4],[56,36,-11]];
+gsap.set(fan,{rotation:i=>(i-3)*2,scale:.55,rotationX:35,transformPerspective:1200});
+gsap.timeline({scrollTrigger:{trigger:"#fan",start:"top top",end:"+=180%",pin:true,scrub:1}})
+  .to(fan,{xPercent:i=>spots[i][0]*2.2,yPercent:i=>spots[i][1]*1.6,rotation:i=>spots[i][2],scale:1,rotationX:0,stagger:.04,ease:"power2.out"})
+  .from(".fan-text",{x:-80,opacity:0,duration:.4},0)
+  .to(fan,{yPercent:"-=60",opacity:0,stagger:.03,ease:"power1.in",duration:.6},">.2");
+
+// Stacked category panels
+const cats=gsap.utils.toArray(".cat");
+cats.forEach((c,i)=>{
+  gsap.fromTo(c.querySelector(".bg img"),{scale:1.25},{scale:1,ease:"none",scrollTrigger:{trigger:c,start:"top bottom",end:"top top",scrub:true}});
+  gsap.from(c.querySelectorAll(".inner > *"),{y:60,opacity:0,stagger:.1,duration:1,ease:"power3.out",scrollTrigger:{trigger:c,start:"top 40%"}});
+  if(i<cats.length-1){
+    ScrollTrigger.create({trigger:c,start:"top top",pin:true,pinSpacing:false});
+    gsap.to(c.querySelector(".shade"),{opacity:.65,ease:"none",scrollTrigger:{trigger:cats[i+1],start:"top bottom",end:"top top",scrub:true}});
+    gsap.to(c.querySelector(".bg"),{scale:.9,ease:"none",scrollTrigger:{trigger:cats[i+1],start:"top bottom",end:"top top",scrub:true}});
+  }
+});
+
+// Horizontal gallery
+const track=$("#track");
+const dist=()=>Math.max(0, track.scrollWidth - innerWidth);
+gsap.to(track,{x:()=>-dist(),ease:"none",scrollTrigger:{trigger:".h-wrap",start:"top top",end:()=>"+="+dist(),pin:"#work",scrub:1,invalidateOnRefresh:true,
+  onUpdate:s=>gsap.set("#prog",{scaleX:s.progress})}});
+
+// Count-up
+$$("[data-count]").forEach(el=>{
+  const o={v:0}; gsap.to(o,{v:+el.dataset.count,duration:2,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 85%"},onUpdate:()=>el.textContent=Math.round(o.v)});
+});
+}
+</script>
+</body>
+</html>

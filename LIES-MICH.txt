@@ -1,0 +1,16 @@
+Hani Edlbi – Portfolio-Website (Prototyp)
+
+Öffnen: Doppelklick auf index.html (Chrome oder Edge empfohlen).
+Die Seite läuft komplett offline, nur die Schriften kommen aus dem Internet.
+
+Seiten:
+  index.html            Startseite
+  ueber.html            Über mich / Lebenslauf
+  portfolio.html        Portfolio nach Bereichen
+  projekte.html         Alle Projekte (Suche + Filter)
+  projekt.html?p=...    Projektseite (öffnet sich aus der Liste)
+  automatisierung.html  BIM-Automatisierung (Fallstudien)
+  kontakt.html          Kontakt
+
+Alles in [eckigen Klammern] ist ein Platzhalter für deine Texte.
+Projektdaten stehen in js/data.js. Farben: Navy #1A2332, Gold #CA9A41, Hellblau #AABCCA.

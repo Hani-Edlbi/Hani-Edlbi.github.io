@@ -1,0 +1,452 @@
+{
+  "projects": [
+    {
+      "id": "01-ubahnhof-studentenstadt",
+      "cat": "bim",
+      "title_de": "U-Bahnhof Studentenstadt",
+      "title_en": "Studentenstadt Metro Station",
+      "meta_de": "BIM-Bestandsmodell · LPH 1–2",
+      "meta_en": "BIM as-built model · HOAI 1–2",
+      "ort": "München",
+      "jahr": "2024–2026",
+      "buero": "Schmidt & Pütz, Berlin",
+      "role_de": "",
+      "role_en": "",
+      "area": "",
+      "desc_de": "",
+      "desc_en": "",
+      "tags": [
+        "Revit",
+        "ReCap Pro",
+        "AutoLISP"
+      ],
+      "cover": "/bilder/karten/01-ubahnhof-studentenstadt.jpg",
+      "images": [
+        "/bilder/projektseiten/01-ubahnhof-studentenstadt-1.jpg",
+        "/bilder/projektseiten/01-ubahnhof-studentenstadt-2.jpg",
+        "/bilder/projektseiten/01-ubahnhof-studentenstadt-3.jpg",
+        "/bilder/projektseiten/01-ubahnhof-studentenstadt-4.jpg",
+        "/bilder/projektseiten/01-ubahnhof-studentenstadt-5.jpg"
+      ]
+    },
+    {
+      "id": "02-berlin-hbf-entwaesserung",
+      "cat": "bim",
+      "title_de": "Berlin Hbf – Entwässerung",
+      "title_en": "Berlin Hbf – Drainage",
+      "meta_de": "Ausführungsplanung & AVA · LPH 5–6",
+      "meta_en": "Construction docs & tendering · HOAI 5–6",
+      "ort": "Berlin",
+      "jahr": "2024–2026",
+      "buero": "Schmidt & Pütz, Berlin",
+      "role_de": "",
+      "role_en": "",
+      "area": "",
+      "desc_de": "",
+      "desc_en": "",
+      "tags": [
+        "AutoCAD",
+        "ORCA AVA",
+        "DIN 276"
+      ],
+      "cover": "/bilder/karten/02-berlin-hbf-entwaesserung.jpg",
+      "images": [
+        "/bilder/projektseiten/02-berlin-hbf-entwaesserung-1.jpg",
+        "/bilder/projektseiten/02-berlin-hbf-entwaesserung-2.jpg",
+        "/bilder/projektseiten/02-berlin-hbf-entwaesserung-3.jpg",
+        "/bilder/projektseiten/02-berlin-hbf-entwaesserung-4.jpg"
+      ]
+    },
+    {
+      "id": "03-stadion-telavi",
+      "cat": "bim",
+      "title_de": "Stadion Telavi",
+      "title_en": "Telavi Stadium",
+      "meta_de": "BIM-Koordination & Tragwerksmodell",
+      "meta_en": "BIM coordination & structural model",
+      "ort": "Telavi, Georgien",
+      "jahr": "",
+      "buero": "Freelance",
+      "role_de": "",
+      "role_en": "",
+      "area": "",
+      "desc_de": "",
+      "desc_en": "",
+      "tags": [
+        "Revit",
+        "Archicad"
+      ],
+      "cover": "/bilder/karten/03-stadion-telavi.jpg",
+      "images": [
+        "/bilder/projektseiten/03-stadion-telavi-1.jpg",
+        "/bilder/projektseiten/03-stadion-telavi-2.jpg",
+        "/bilder/projektseiten/03-stadion-telavi-3.jpg",
+        "/bilder/projektseiten/03-stadion-telavi-4.jpg"
+      ]
+    },
+    {
+      "id": "04-bim-cad-automatisierung",
+      "cat": "auto",
+      "title_de": "BIM/CAD-Automatisierung",
+      "title_en": "BIM/CAD Automation",
+      "meta_de": "Eigene Skripte für Modellprüfung & Zeichnungsprozesse",
+      "meta_en": "Custom scripts for model checks & drafting",
+      "ort": "Berlin",
+      "jahr": "2024–2026",
+      "buero": "Schmidt & Pütz, Berlin",
+      "role_de": "",
+      "role_en": "",
+      "area": "",
+      "desc_de": "",
+      "desc_en": "",
+      "tags": [
+        "pyRevit",
+        "AutoLISP",
+        "Python"
+      ],
+      "cover": "/bilder/karten/04-bim-cad-automatisierung.jpg",
+      "images": [
+        "/bilder/projektseiten/04-bim-cad-automatisierung-1.jpg",
+        "/bilder/projektseiten/04-bim-cad-automatisierung-2.jpg",
+        "/bilder/projektseiten/04-bim-cad-automatisierung-3.jpg",
+        "/bilder/projektseiten/04-bim-cad-automatisierung-4.jpg"
+      ]
+    },
+    {
+      "id": "05-parametrische-revit-familien",
+      "cat": "bim",
+      "title_de": "Parametrische Revit-Familien",
+      "title_en": "Parametric Revit Families",
+      "meta_de": "Fenster & Tisch · verschachtelte Komponenten",
+      "meta_en": "Window & table · nested components",
+      "ort": "",
+      "jahr": "",
+      "buero": "",
+      "role_de": "",
+      "role_en": "",
+      "area": "",
+      "desc_de": "",
+      "desc_en": "",
+      "tags": [
+        "Revit"
+      ],
+      "cover": "/bilder/karten/05-parametrische-revit-familien.jpg",
+      "images": [
+        "/bilder/projektseiten/05-parametrische-revit-familien-1.jpg",
+        "/bilder/projektseiten/05-parametrische-revit-familien-2.jpg"
+      ]
+    },
+    {
+      "id": "06-das-hochhaus",
+      "cat": "entwurf",
+      "title_de": "Das Hochhaus",
+      "title_en": "The High-Rise",
+      "meta_de": "16-geschossiges Wohn- & Gewerbehochhaus · Konzeptstudie",
+      "meta_en": "16-storey mixed-use tower · concept study",
+      "ort": "",
+      "jahr": "",
+      "buero": "",
+      "role_de": "",
+      "role_en": "",
+      "area": "",
+      "desc_de": "",
+      "desc_en": "",
+      "tags": [
+        "Revit",
+        "AutoCAD",
+        "Photoshop"
+      ],
+      "cover": "/bilder/karten/06-das-hochhaus.jpg",
+      "images": [
+        "/bilder/projektseiten/06-das-hochhaus-1.jpg",
+        "/bilder/projektseiten/06-das-hochhaus-2.jpg",
+        "/bilder/projektseiten/06-das-hochhaus-3.jpg",
+        "/bilder/projektseiten/06-das-hochhaus-4.jpg"
+      ]
+    },
+    {
+      "id": "07-the-office",
+      "cat": "entwurf",
+      "title_de": "The Office",
+      "title_en": "The Office",
+      "meta_de": "Bürogebäude mit Glasfassade · Konzeptstudie",
+      "meta_en": "Office building with glass façade · concept study",
+      "ort": "",
+      "jahr": "",
+      "buero": "",
+      "role_de": "",
+      "role_en": "",
+      "area": "",
+      "desc_de": "",
+      "desc_en": "",
+      "tags": [
+        "Revit",
+        "AutoCAD",
+        "Photoshop"
+      ],
+      "cover": "/bilder/karten/07-the-office.jpg",
+      "images": [
+        "/bilder/projektseiten/07-the-office-1.jpg",
+        "/bilder/projektseiten/07-the-office-2.jpg",
+        "/bilder/projektseiten/07-the-office-3.jpg"
+      ]
+    },
+    {
+      "id": "08-preston-kulturzentrum",
+      "cat": "entwurf",
+      "title_de": "Preston Kulturzentrum",
+      "title_en": "Preston Cultural Centre",
+      "meta_de": "Internationaler RIBA-Wettbewerb",
+      "meta_en": "International RIBA competition",
+      "ort": "Preston, GB",
+      "jahr": "2021",
+      "buero": "RIBA-Wettbewerb",
+      "role_de": "",
+      "role_en": "",
+      "area": "",
+      "desc_de": "",
+      "desc_en": "",
+      "tags": [
+        "Revit"
+      ],
+      "cover": "/bilder/karten/08-preston-kulturzentrum.jpg",
+      "images": [
+        "/bilder/projektseiten/08-preston-kulturzentrum-1.jpg",
+        "/bilder/projektseiten/08-preston-kulturzentrum-2.jpg",
+        "/bilder/projektseiten/08-preston-kulturzentrum-3.jpg"
+      ]
+    },
+    {
+      "id": "09-roshen-mall",
+      "cat": "vis",
+      "title_de": "Roshen Mall",
+      "title_en": "Roshen Mall",
+      "meta_de": "Visualisierung Einkaufszentrum",
+      "meta_en": "Shopping mall visualisation",
+      "ort": "Riyadh, KSA",
+      "jahr": "2021",
+      "buero": "Plustudios (London)",
+      "role_de": "",
+      "role_en": "",
+      "area": "",
+      "desc_de": "",
+      "desc_en": "",
+      "tags": [
+        "3ds Max",
+        "V-Ray",
+        "Photoshop"
+      ],
+      "cover": "/bilder/karten/09-roshen-mall.jpg",
+      "images": [
+        "/bilder/projektseiten/09-roshen-mall-1.jpg",
+        "/bilder/projektseiten/09-roshen-mall-2.jpg",
+        "/bilder/projektseiten/09-roshen-mall-3.jpg"
+      ]
+    },
+    {
+      "id": "10-waterfront-hotel",
+      "cat": "vis",
+      "title_de": "Waterfront Hotel",
+      "title_en": "Waterfront Hotel",
+      "meta_de": "Hotelturm · 32 Etagen",
+      "meta_en": "Hotel tower · 32 floors",
+      "ort": "Doha, Katar",
+      "jahr": "2021",
+      "buero": "Plustudios (London)",
+      "role_de": "",
+      "role_en": "",
+      "area": "",
+      "desc_de": "",
+      "desc_en": "",
+      "tags": [
+        "3ds Max",
+        "V-Ray",
+        "AutoCAD"
+      ],
+      "cover": "/bilder/karten/10-waterfront-hotel.jpg",
+      "images": [
+        "/bilder/projektseiten/10-waterfront-hotel-1.jpg",
+        "/bilder/projektseiten/10-waterfront-hotel-2.jpg",
+        "/bilder/projektseiten/10-waterfront-hotel-3.jpg"
+      ]
+    },
+    {
+      "id": "11-markhiya-villa",
+      "cat": "vis",
+      "title_de": "Markhiya Villa",
+      "title_en": "Markhiya Villa",
+      "meta_de": "Villa · Exterieur-Visualisierung",
+      "meta_en": "Villa · exterior visualisation",
+      "ort": "Doha, Katar",
+      "jahr": "2022",
+      "buero": "Plustudios (London)",
+      "role_de": "",
+      "role_en": "",
+      "area": "",
+      "desc_de": "",
+      "desc_en": "",
+      "tags": [
+        "3ds Max",
+        "V-Ray"
+      ],
+      "cover": "/bilder/karten/11-markhiya-villa.jpg",
+      "images": [
+        "/bilder/projektseiten/11-markhiya-villa-1.jpg",
+        "/bilder/projektseiten/11-markhiya-villa-2.jpg"
+      ]
+    },
+    {
+      "id": "12-lusail-plaza-towers",
+      "cat": "vis",
+      "title_de": "Lusail Plaza Towers",
+      "title_en": "Lusail Plaza Towers",
+      "meta_de": "Hochhausensemble · Visualisierung",
+      "meta_en": "High-rise ensemble · visualisation",
+      "ort": "Lusail, Katar",
+      "jahr": "2020",
+      "buero": "Core Studios (Dubai)",
+      "role_de": "",
+      "role_en": "",
+      "area": "",
+      "desc_de": "",
+      "desc_en": "",
+      "tags": [
+        "Revit",
+        "3ds Max"
+      ],
+      "cover": "/bilder/karten/12-lusail-plaza-towers.jpg",
+      "images": [
+        "/bilder/projektseiten/12-lusail-plaza-towers-1.jpg",
+        "/bilder/projektseiten/12-lusail-plaza-towers-2.jpg"
+      ]
+    },
+    {
+      "id": "13-mall-of-qatar",
+      "cat": "vis",
+      "title_de": "Mall of Qatar",
+      "title_en": "Mall of Qatar",
+      "meta_de": "Visualisierung & Animation",
+      "meta_en": "Visualisation & animation",
+      "ort": "Doha, Katar",
+      "jahr": "2020",
+      "buero": "Core Studios (Dubai)",
+      "role_de": "",
+      "role_en": "",
+      "area": "",
+      "desc_de": "",
+      "desc_en": "",
+      "tags": [
+        "3ds Max",
+        "Animation"
+      ],
+      "cover": "/bilder/karten/13-mall-of-qatar.jpg",
+      "images": [
+        "/bilder/projektseiten/13-mall-of-qatar-1.jpg",
+        "/bilder/projektseiten/13-mall-of-qatar-2.jpg"
+      ]
+    },
+    {
+      "id": "14-hia-qatar-airport",
+      "cat": "vis",
+      "title_de": "Hamad International Airport",
+      "title_en": "Hamad International Airport",
+      "meta_de": "Erweiterung · Visualisierung & Animation",
+      "meta_en": "Expansion · visualisation & animation",
+      "ort": "Doha, Katar",
+      "jahr": "2019",
+      "buero": "Core Studios (Dubai)",
+      "role_de": "",
+      "role_en": "",
+      "area": "",
+      "desc_de": "",
+      "desc_en": "",
+      "tags": [
+        "3ds Max",
+        "Animation"
+      ],
+      "cover": "/bilder/karten/14-hia-qatar-airport.jpg",
+      "images": [
+        "/bilder/projektseiten/14-hia-qatar-airport-1.jpg",
+        "/bilder/projektseiten/14-hia-qatar-airport-2.jpg"
+      ]
+    },
+    {
+      "id": "15-weitere-werke",
+      "cat": "vis",
+      "title_de": "Weitere Visualisierungen",
+      "title_en": "Further Visualisations",
+      "meta_de": "Shams Al Riyadh · Cloud7 Tower · Shams Al Arous · Lusail Arcade",
+      "meta_en": "Shams Al Riyadh · Cloud7 Tower · Shams Al Arous · Lusail Arcade",
+      "ort": "Katar & KSA",
+      "jahr": "",
+      "buero": "",
+      "role_de": "",
+      "role_en": "",
+      "area": "",
+      "desc_de": "",
+      "desc_en": "",
+      "tags": [
+        "3ds Max",
+        "V-Ray"
+      ],
+      "cover": "/bilder/karten/15-weitere-werke.jpg",
+      "images": [
+        "/bilder/projektseiten/15-weitere-werke-1.jpg"
+      ]
+    },
+    {
+      "id": "16-lusail-wohnwagen",
+      "cat": "entwurf",
+      "title_de": "Lusail Wohnwagen",
+      "title_en": "Lusail Caravan",
+      "meta_de": "Wettbewerb · Exterieur & Interieur",
+      "meta_en": "Competition · exterior & interior",
+      "ort": "Doha, Katar",
+      "jahr": "2021",
+      "buero": "Wettbewerb",
+      "role_de": "",
+      "role_en": "",
+      "area": "",
+      "desc_de": "",
+      "desc_en": "",
+      "tags": [
+        "3ds Max",
+        "V-Ray"
+      ],
+      "cover": "/bilder/karten/16-lusail-wohnwagen.jpg",
+      "images": [
+        "/bilder/projektseiten/16-lusail-wohnwagen-1.jpg",
+        "/bilder/projektseiten/16-lusail-wohnwagen-2.jpg",
+        "/bilder/projektseiten/16-lusail-wohnwagen-3.jpg"
+      ]
+    },
+    {
+      "id": "17-architekturmodelle",
+      "cat": "modell",
+      "title_de": "Architekturmodelle",
+      "title_en": "Architectural Models",
+      "meta_de": "ADAA Motors, Eisenfabrik, Courtyard, Hauptquartier",
+      "meta_en": "Four physical models",
+      "ort": "Damaskus, Syrien",
+      "jahr": "2018",
+      "buero": "",
+      "role_de": "",
+      "role_en": "",
+      "area": "",
+      "desc_de": "",
+      "desc_en": "",
+      "tags": [
+        "Modellbau",
+        "3ds Max",
+        "Illustrator"
+      ],
+      "cover": "/bilder/karten/17-architekturmodelle.jpg",
+      "images": [
+        "/bilder/projektseiten/17-architekturmodelle-1.jpg",
+        "/bilder/projektseiten/17-architekturmodelle-2.jpg",
+        "/bilder/projektseiten/17-architekturmodelle-3.jpg",
+        "/bilder/projektseiten/17-architekturmodelle-4.jpg"
+      ]
+    }
+  ]
+}

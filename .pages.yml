@@ -1,0 +1,82 @@
+media:
+  input: bilder
+  output: /bilder
+
+content:
+  - name: projects
+    label: Projekte
+    type: file
+    path: data/projects.json
+    fields:
+      - name: projects
+        label: Projekte
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.title_de}"
+        fields:
+          - name: id
+            label: Kurzname (für die Adresse, ohne Leerzeichen)
+            type: string
+            required: true
+            pattern: ^[a-z0-9-]+$
+          - name: cat
+            label: Bereich
+            type: select
+            required: true
+            options:
+              values:
+                - { value: bim, label: "BIM & Planung" }
+                - { value: entwurf, label: "Entwurf & Wettbewerb" }
+                - { value: vis, label: "Visualisierung" }
+                - { value: auto, label: "BIM-Automatisierung" }
+                - { value: modell, label: "Modellbau" }
+          - name: title_de
+            label: Titel (Deutsch)
+            type: string
+            required: true
+          - name: title_en
+            label: Titel (Englisch)
+            type: string
+          - name: meta_de
+            label: Kurzinfo (Deutsch)
+            type: string
+          - name: meta_en
+            label: Kurzinfo (Englisch)
+            type: string
+          - name: ort
+            label: Ort
+            type: string
+          - name: jahr
+            label: Jahr
+            type: string
+          - name: buero
+            label: Büro / Rahmen
+            type: string
+          - name: role_de
+            label: Meine Rolle (Deutsch)
+            type: string
+          - name: role_en
+            label: Meine Rolle (Englisch)
+            type: string
+          - name: area
+            label: Größe / Fläche
+            type: string
+          - name: desc_de
+            label: Beschreibung (Deutsch)
+            type: text
+          - name: desc_en
+            label: Beschreibung (Englisch)
+            type: text
+          - name: tags
+            label: Software
+            type: string
+            list: true
+          - name: cover
+            label: Titelbild
+            type: image
+          - name: images
+            label: Projektbilder
+            type: image
+            list: true

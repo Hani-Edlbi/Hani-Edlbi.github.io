@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt – Hani Edlbi</title>
+<link rel="icon" href="bilder/logo-hell.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@200;300;500;800&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Inter:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact">
+<header id="hdr"></header>
+<main>
+  <section class="ph" style="height:70vh">
+    <div class="bgimg"><img src="bilder/karten/08-preston-kulturzentrum.jpg" alt=""></div>
+    <div class="txt">
+      <div class="eyebrow" data-en="Contact">Kontakt</div>
+      <h1><span class="row"><span data-en="Let's talk">Sprechen wir</span></span><span class="row"><span class="serif" data-en="about your project">über dein Projekt</span></span></h1>
+    </div>
+  </section>
+  <section class="contact-grid">
+    <div>
+      <p class="lead" data-reveal data-en="Open to positions in BIM, construction planning and tendering in Berlin and remote.">Offen für Stellen in BIM, Ausführungsplanung und AVA in Berlin und remote.</p>
+      <div class="c-lines" data-reveal>
+        <a href="mailto:hani.edlbi@gmail.com"><small>E-Mail</small>hani.edlbi@gmail.com</a>
+        <a href="https://www.linkedin.com/in/hani-edlbi" target="_blank" rel="noopener"><small>LinkedIn</small>/in/hani-edlbi ↗</a>
+        <span><small data-en="Location">Standort</small><span data-en="Berlin, Germany">Berlin, Deutschland</span></span>
+        <a href="#"><small data-en="CV">Lebenslauf</small><span data-en="Download PDF ↓">PDF herunterladen ↓</span></a>
+      </div>
+    </div>
+    <form class="cf" id="cf" data-reveal>
+      <div class="row2">
+        <label><span data-en="Name">Name</span><input name="name" required autocomplete="name"></label>
+        <label><span data-en="Email">E-Mail</span><input name="email" type="email" required autocomplete="email"></label>
+      </div>
+      <label><span data-en="Topic">Thema</span>
+        <select name="topic">
+          <option data-en="Job offer">Stellenangebot</option>
+          <option data-en="Freelance project">Freelance-Projekt</option>
+          <option data-en="BIM automation">BIM-Automatisierung</option>
+          <option data-en="Other">Sonstiges</option>
+        </select></label>
+      <label><span data-en="Message">Nachricht</span><textarea name="msg" required></textarea></label>
+      <button class="btn gold" type="submit" data-en="Send message →">Nachricht senden →</button>
+      <div class="form-msg" id="fmsg" role="status"></div>
+    </form>
+  </section>
+</main>
+<footer id="footer"></footer>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>
+applyLang();
+// Prototyp: öffnet das E-Mail-Programm. Auf der echten Seite kommt hier ein Formular-Dienst (z. B. Formspree) hin.
+$("#cf").addEventListener("submit",e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const body=`${f.get("msg")}\n\n${f.get("name")} · ${f.get("email")}`;
+  location.href=`mailto:hani.edlbi@gmail.com?subject=${encodeURIComponent(f.get("topic")+" – "+f.get("name"))}&body=${encodeURIComponent(body)}`;
+  $("#fmsg").textContent = LANG==="de" ? "Dein E-Mail-Programm öffnet sich mit der Nachricht." : "Your email app opens with the message.";
+});
+revealAll(); heroIntro(); arrive();
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projekt – Hani Edlbi</title>
+<link rel="icon" href="bilder/logo-hell.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@200;300;500;800&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Inter:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="project">
+<header id="hdr"></header>
+<main id="main"></main>
+<footer id="footer"></footer>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get("p") || P[0].id;
+const idx = Math.max(0, P.findIndex(p=>p.id===id));
+const p = P[idx], next = P[(idx+1)%P.length], prev = P[(idx-1+P.length)%P.length];
+const ic = {
+  img:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg>',
+  cv:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  back:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>'
+};
+const L = (de,en)=> LANG==="de"?de:en;
+const val = v => v==="[…]" ? `<span style="color:var(--muted)">${L("[ergänzen]","[to add]")}</span>` : v;
+
+function render(){
+  document.title = tr(p)+" – Hani Edlbi";
+  $("#main").innerHTML = `
+  <section class="pd-hero">
+    <div class="bgimg"><img src="${img(p.cover)}" alt="${tr(p)}"></div>
+    <div class="info-card">
+      <div class="eyebrow">${catOf(p)}</div>
+      <h1>${tr(p)}</h1>
+      <div class="facts">${[p.ort,p.jahr].filter(x=>x!=="[…]").join(" · ")}<br>${metaOf(p)}</div>
+      <div class="acts">
+        <a href="#gallery">${ic.img}${L("Bilder","Images")}</a>
+        <a href="ueber.html">${ic.cv}${L("Lebenslauf","CV")}</a>
+        <a href="kontakt.html">${ic.mail}${L("Kontakt","Contact")}</a>
+      </div>
+    </div>
+    <div class="side-btns"><a href="projekte.html" aria-label="${L("Zurück zu allen Projekten","Back to all projects")}">${ic.back}</a></div>
+  </section>
+
+  <section class="pd-intro">
+    <div data-reveal>
+      <div class="eyebrow">${catOf(p)} · P–${p.no}</div>
+      <h2>${tr(p)}</h2>
+      <div class="facts">${L("Ort","Location")}: ${val(p.ort)}<br>${L("Jahr","Year")}: ${val(p.jahr)}<br>${L("Büro / Rahmen","Office / context")}: ${val(p.buero)}</div>
+      <div class="note"><img src="bilder/logo-hell.png" alt=""><span>${L("Hani Edlbi ist BIM-Architekt in Berlin mit Erfahrung in Büros in Berlin, London und Dubai.","Hani Edlbi is a BIM architect in Berlin with experience in offices in Berlin, London and Dubai.")}</span></div>
+    </div>
+    <div data-reveal>
+      <p class="desc">${metaOf(p)}.</p>
+      <p class="desc" style="${(LANG==="de"?p.desc_de:p.desc_en)?"":"color:var(--muted)"}">${(LANG==="de"?p.desc_de:p.desc_en) || L("[Projektbeschreibung: Aufgabe, deine Rolle, Herausforderung und Ergebnis in 3–5 Sätzen.]","[Project description: brief, your role, challenge and result in 3–5 sentences.]")}</p>
+      <div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>
+    </div>
+  </section>
+
+  <section class="pd-gallery" id="gallery">
+    ${p.images.map((src,k)=>`<figure style="margin:0"><div class="clip parallax"><img src="${img(src)}" alt="${tr(p)} – ${k+1}" loading="lazy"></div><figcaption class="cap">${String(k+1).padStart(2,"0")} / ${String(p.images.length).padStart(2,"0")}</figcaption></figure>`).join("")}
+  </section>
+
+  <section class="specs">
+    <h2 data-reveal>${L("Projektdaten","Project specifications")}</h2>
+    <table data-reveal><tbody>
+      <tr><th>${L("Projekt","Project")}</th><td>${tr(p)}</td></tr>
+      <tr><th>${L("Bereich","Discipline")}</th><td>${catOf(p)}</td></tr>
+      <tr><th>${L("Ort","Location")}</th><td>${val(p.ort)}</td></tr>
+      <tr><th>${L("Jahr","Year")}</th><td>${val(p.jahr)}</td></tr>
+      <tr><th>${L("Büro / Rahmen","Office / context")}</th><td>${val(p.buero)}</td></tr>
+      <tr><th>${L("Leistung","Scope")}</th><td>${metaOf(p)}</td></tr>
+      <tr><th>${L("Meine Rolle","My role")}</th><td>${val((LANG==="de"?p.role_de:p.role_en)||"[…]")}</td></tr>
+      <tr><th>${L("Größe / Fläche","Size / area")}</th><td>${val(p.area||"[…]")}</td></tr>
+      <tr><th>Software</th><td>${p.tags.join(" · ")}</td></tr>
+    </tbody></table>
+  </section>
+
+  <a class="next-proj" href="projekt.html?p=${next.id}">
+    <img src="${img(next.cover)}" alt="">
+    <div class="txt"><div class="eyebrow">${L("Nächstes Projekt","Next project")}</div><h2>${tr(next)}</h2></div>
+  </a>
+  <div class="prev-next"><a href="projekt.html?p=${prev.id}">← ${tr(prev)}</a><a href="projekte.html">${L("Alle Projekte","All projects")}</a><a href="projekt.html?p=${next.id}">${tr(next)} →</a></div>`;
+}
+render();
+window.onLang = ()=>{ if(window.ScrollTrigger) ScrollTrigger.getAll().forEach(t=>t.kill()); render(); setup(); };
+applyLang();
+function setup(){
+  revealAll();
+  if(!MOTION) return;
+  gsap.to(".pd-hero .bgimg",{yPercent:20,ease:"none",scrollTrigger:{trigger:".pd-hero",start:"top top",end:"bottom top",scrub:true}});
+  gsap.fromTo(".next-proj img",{yPercent:-12,scale:1.15},{yPercent:0,scale:1,ease:"none",scrollTrigger:{trigger:".next-proj",start:"top bottom",end:"bottom bottom",scrub:true}});
+  gsap.from(".next-proj h2",{y:80,opacity:0,duration:1.2,ease:"expo.out",scrollTrigger:{trigger:".next-proj",start:"top 60%"}});
+  ScrollTrigger.refresh();
+}
+setup();
+arrive(()=>{ if(MOTION){
+  gsap.from(".pd-hero .bgimg img",{scale:1.3,duration:2.2,ease:"expo.out"});
+  gsap.from(".info-card",{y:60,opacity:0,duration:1.2,ease:"expo.out",delay:.2});
+  gsap.from(".info-card > *",{y:20,opacity:0,stagger:.08,duration:.8,ease:"power3.out",delay:.45});
+  gsap.from(".side-btns",{x:40,opacity:0,duration:1,delay:.6});
+}});
+</script>
+</body>
+</html>

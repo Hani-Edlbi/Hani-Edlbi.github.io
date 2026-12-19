@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio – Hani Edlbi</title>
+<link rel="icon" href="bilder/logo-hell.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@200;300;500;800&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Inter:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="portfolio">
+<header id="hdr"></header>
+<main>
+  <section class="ph">
+    <div class="bgimg"><img src="bilder/karten/12-lusail-plaza-towers.jpg" alt=""></div>
+    <div class="txt">
+      <div class="eyebrow" data-en="Five disciplines">Fünf Bereiche</div>
+      <h1><span class="row"><span>Portfolio</span></span><span class="row"><span class="serif">Hani Edlbi</span></span></h1>
+      <p class="ph-sub" data-en="A selection by discipline. Every project has its own page with images and details.">Eine Auswahl nach Bereichen. Jedes Projekt hat eine eigene Seite mit Bildern und Details.</p>
+    </div>
+  </section>
+  <div id="pfs"></div>
+  <div class="pdf-band" data-reveal>
+    <div><div class="eyebrow" data-en="Download">Download</div><h3 style="margin-top:10px" data-en="The complete portfolio as PDF">Das komplette Portfolio als PDF</h3></div>
+    <div class="btns"><a href="#" class="btn gold" data-en="Portfolio PDF">Portfolio PDF</a><a href="#" class="btn" data-en="CV PDF">Lebenslauf PDF</a></div>
+  </div>
+</main>
+<footer id="footer"></footer>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>
+function render(){
+  $("#pfs").innerHTML = Object.entries(CATS).map(([k,c],i)=>{
+    const list = P.filter(p=>p.cat===k);
+    const pics = list.slice(0,3);
+    const href = k==="auto" ? "automatisierung.html" : "projekte.html?cat="+k;
+    return `<section class="pf">
+      <div class="pf-txt">
+        <div class="eyebrow">0${i+1} · ${list.length} ${list.length===1?(LANG==="de"?"Projekt":"project"):(LANG==="de"?"Projekte":"projects")}</div>
+        <h2>${c[LANG]}</h2>
+        <p>${LANG==="de"?c.sde:c.sen}</p>
+        <a class="btn" href="${href}">${LANG==="de"?"Projekte ansehen":"View projects"} →</a>
+      </div>
+      <div class="pf-imgs">${pics.map(p=>`<a href="projekt.html?p=${p.id}" class="grid-card" title="${tr(p)}"><div class="clip"><img src="${img(p.cover)}" alt="${tr(p)}" loading="lazy"></div></a>`).join("")}</div>
+    </section>`;}).join("");
+}
+render();
+window.onLang = ()=>{ render(); anim(); };
+applyLang();
+function anim(){
+  if(!MOTION) return;
+  gsap.utils.toArray(".pf").forEach(s=>{
+    gsap.from(s.querySelectorAll(".pf-txt > *"),{y:50,opacity:0,stagger:.1,duration:1,ease:"power3.out",scrollTrigger:{trigger:s,start:"top 70%"}});
+    gsap.from(s.querySelectorAll(".pf-imgs .clip"),{clipPath:"inset(20% 15% 20% 15% round 10px)",opacity:0,stagger:.12,duration:1.4,ease:"expo.out",scrollTrigger:{trigger:s,start:"top 70%"}});
+  });
+  ScrollTrigger.refresh();
+}
+revealAll(); heroIntro(); anim(); arrive();
+</script>
+</body>
+</html>

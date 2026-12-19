@@ -67,5 +67,5 @@
   "about_text_en": "Revit, openBIM, DIN 276 and tendering, 3D laser scans and my own automation scripts: I connect design with precise data.",
   "contact_lead_de": "Offen für Stellen in BIM, Ausführungsplanung und AVA in Berlin und remote.",
   "contact_lead_en": "Open to positions in BIM, construction planning and tendering in Berlin and remote.",
-  "show_prototype_note": false
+  "show_prototype_note": true
 }

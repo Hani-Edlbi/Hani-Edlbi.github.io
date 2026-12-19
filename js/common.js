@@ -25,18 +25,24 @@ const f = $("#footer");
 if(f) f.innerHTML = `
   <div class="marquee" id="marquee"><span data-en="New project? <em>Let's talk.</em>">Neues Projekt? <em>Sprechen wir.</em></span><span data-en="New project? <em>Let's talk.</em>">Neues Projekt? <em>Sprechen wir.</em></span></div>
   <div class="foot-grid">
-    <div><div class="eyebrow-dark" data-en="Contact">Kontakt</div><a href="mailto:hani.edlbi@gmail.com">hani.edlbi@gmail.com</a><a href="https://www.linkedin.com/in/hani-edlbi" target="_blank" rel="noopener">LinkedIn ↗</a><span data-en="Berlin, Germany">Berlin, Deutschland</span></div>
+    <div><div class="eyebrow-dark" data-en="Contact">Kontakt</div><a data-link="email" data-s="email" href="#"></a><a data-link="linkedin" href="#" target="_blank" rel="noopener">LinkedIn ↗</a><span data-s="location"></span></div>
     <div><div class="eyebrow-dark" data-en="Pages">Seiten</div><a href="ueber.html" data-en="About &amp; CV">Über mich &amp; Lebenslauf</a><a href="portfolio.html">Portfolio</a><a href="projekte.html" data-en="Projects">Projekte</a><a href="automatisierung.html" data-en="Automation">Automatisierung</a></div>
-    <div><div class="eyebrow-dark" data-en="Downloads">Downloads</div><a href="#" data-en="CV (PDF)">Lebenslauf (PDF)</a><a href="#" data-en="Portfolio (PDF)">Portfolio (PDF)</a><span data-en="References on request">Zeugnisse auf Anfrage</span></div>
+    <div><div class="eyebrow-dark" data-en="Downloads">Downloads</div><a href="#" data-link="cv" data-en="CV (PDF)">Lebenslauf (PDF)</a><a href="#" data-link="portfolio" data-en="Portfolio (PDF)">Portfolio (PDF)</a><span data-en="References on request">Zeugnisse auf Anfrage</span></div>
     <div class="foot-cta"><a href="kontakt.html" class="btn dark" data-en="Write me →">Schreib mir →</a></div>
   </div>
   <div class="foot"><span>© 2026 Hani Edlbi</span><span data-en="Built with care in Berlin">Mit Sorgfalt in Berlin gebaut</span></div>`;
-document.body.insertAdjacentHTML("beforeend",`<div id="curtain"><img src="bilder/logo-hell.png" alt=""></div><div id="cursor"><span data-en="View">Ansehen</span></div><div class="proto-note" data-en="Prototype · images and text are placeholders">Prototyp · Bilder und Texte sind Platzhalter</div>`);
+document.body.insertAdjacentHTML("beforeend",`<div id="curtain"><img src="bilder/logo-hell.png" alt=""></div><div id="cursor"><span data-en="View">Ansehen</span></div>${SITE.show_prototype_note===false?"":`<div class="proto-note" data-en="Prototype · images and text are placeholders">Prototyp · Bilder und Texte sind Platzhalter</div>`}`);
 
 // ---------- Language ----------
+// Werte aus data/site.json: S("intro") liefert intro_de oder intro_en
+window.S = k => { const v = SITE[k+"_"+LANG] ?? SITE[k+"_de"] ?? SITE[k]; return v==null ? "" : v; };
+const LINKS = { email:()=>SITE.email?"mailto:"+SITE.email:"", linkedin:()=>SITE.linkedin, cv:()=>img(SITE.cv_pdf), portfolio:()=>img(SITE.portfolio_pdf), github:()=>window.AUTODATA&&AUTODATA.github_url };
 window.applyLang = function(){
   document.documentElement.lang = LANG;
   $$("[data-en]").forEach(el=>{ if(el.dataset.de===undefined) el.dataset.de = el.innerHTML; el.innerHTML = el.dataset[LANG]; });
+  $$("[data-s]").forEach(el=>{ const v=S(el.dataset.s); if(v!=="") el.innerHTML=v; });
+  $$("[data-link]").forEach(a=>{ const f=LINKS[a.dataset.link], v=f&&f();
+    if(v){ a.href=v; a.classList.remove("missing"); if(/\.pdf$/i.test(v)) a.target="_blank"; } else { a.href="#"; a.classList.add("missing"); a.title=LANG==="de"?"Noch nicht hinterlegt":"Not added yet"; } });
   $$(".lang button").forEach(b=>b.classList.toggle("on", b.dataset.lang===LANG));
 };
 document.addEventListener("click",e=>{

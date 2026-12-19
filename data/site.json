@@ -1,0 +1,73 @@
+{
+  "email": "hani.edlbi@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/hani-edlbi",
+  "location_de": "Berlin, Deutschland",
+  "location_en": "Berlin, Germany",
+  "cv_pdf": "",
+  "portfolio_pdf": "",
+  "tagline_de": "BIM-Architekt · Berlin",
+  "tagline_en": "BIM Architect · Berlin",
+  "hero": [
+    {
+      "image": "/bilder/banner-berlin-hbf.jpg",
+      "caption_de": "Berlin Hauptbahnhof",
+      "caption_en": "Berlin Central Station"
+    },
+    {
+      "image": "/bilder/karten/01-ubahnhof-studentenstadt.jpg",
+      "caption_de": "U-Bahnhof Studentenstadt · München",
+      "caption_en": "Studentenstadt Metro Station · Munich"
+    },
+    {
+      "image": "/bilder/karten/10-waterfront-hotel.jpg",
+      "caption_de": "Waterfront Hotel · Doha",
+      "caption_en": "Waterfront Hotel · Doha"
+    },
+    {
+      "image": "/bilder/karten/12-lusail-plaza-towers.jpg",
+      "caption_de": "Lusail Plaza Towers · Lusail",
+      "caption_en": "Lusail Plaza Towers · Lusail"
+    },
+    {
+      "image": "/bilder/karten/06-das-hochhaus.jpg",
+      "caption_de": "Das Hochhaus · Konzeptstudie",
+      "caption_en": "The High-Rise · concept study"
+    }
+  ],
+  "welcome_title_de": "Gebaute Ideen,",
+  "welcome_title_en": "Built ideas,",
+  "welcome_sub_de": "präzise modelliert",
+  "welcome_sub_en": "precisely modelled",
+  "intro_de": "Architekt mit rund sechs Jahren Berufserfahrung in internationalen Büros in Berlin, London und Dubai. Schwerpunkt auf Ausführungs- und Bestandsplanung (HOAI LPH 1–6) sowie BIM-Modellierung und Koordination, insbesondere bei öffentlichen Infrastrukturprojekten und im Hochbau.",
+  "intro_en": "Architect with around six years of experience in international offices in Berlin, London and Dubai. Focus on construction and as-built planning (HOAI 1–6), BIM modelling and coordination, especially for public infrastructure and building construction.",
+  "intro_image": "/bilder/karten/02-berlin-hbf-entwaesserung.jpg",
+  "stats": [
+    {
+      "value": "17",
+      "label_de": "Projekte",
+      "label_en": "Projects"
+    },
+    {
+      "value": "6",
+      "label_de": "Jahre Erfahrung",
+      "label_en": "Years of experience"
+    },
+    {
+      "value": "3",
+      "label_de": "Büros: Berlin · London · Dubai",
+      "label_en": "Offices: Berlin · London · Dubai"
+    },
+    {
+      "value": "5",
+      "label_de": "Bereiche",
+      "label_en": "Disciplines"
+    }
+  ],
+  "about_title_de": "Vom Modellbau in Damaskus zu BIM in Berlin.",
+  "about_title_en": "From physical models in Damascus to BIM in Berlin.",
+  "about_text_de": "Revit, openBIM, DIN 276 und AVA, 3D-Laserscans und eigene Automatisierungsskripte: Ich verbinde Entwurf mit präzisen Daten.",
+  "about_text_en": "Revit, openBIM, DIN 276 and tendering, 3D laser scans and my own automation scripts: I connect design with precise data.",
+  "contact_lead_de": "Offen für Stellen in BIM, Ausführungsplanung und AVA in Berlin und remote.",
+  "contact_lead_en": "Open to positions in BIM, construction planning and tendering in Berlin and remote.",
+  "show_prototype_note": true
+}

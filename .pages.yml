@@ -1,8 +1,69 @@
 media:
-  input: bilder
-  output: /bilder
+  - name: bilder
+    label: Bilder & Videos
+    input: bilder
+    output: /bilder
+    categories: [image, video]
+  - name: downloads
+    label: PDFs
+    input: downloads
+    output: /downloads
+    categories: [document]
 
 content:
+  # ---------------- Einstellungen ----------------
+  - name: site
+    label: Einstellungen & Startseite
+    type: file
+    path: data/site.json
+    fields:
+      - { name: email, label: E-Mail, type: string }
+      - { name: linkedin, label: LinkedIn-Link, type: string }
+      - { name: location_de, label: Standort (Deutsch), type: string }
+      - { name: location_en, label: Standort (Englisch), type: string }
+      - name: cv_pdf
+        label: Lebenslauf (PDF)
+        type: file
+        options: { media: downloads }
+      - name: portfolio_pdf
+        label: Portfolio (PDF)
+        type: file
+        options: { media: downloads }
+      - { name: tagline_de, label: Untertitel Startseite (Deutsch), type: string }
+      - { name: tagline_en, label: Untertitel Startseite (Englisch), type: string }
+      - name: hero
+        label: Startseite – Bilder im Slider
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{fields.caption_de}" }
+        fields:
+          - { name: image, label: Bild, type: image }
+          - { name: caption_de, label: Bildunterschrift (Deutsch), type: string }
+          - { name: caption_en, label: Bildunterschrift (Englisch), type: string }
+      - { name: welcome_title_de, label: Willkommen – Titel (Deutsch), type: string }
+      - { name: welcome_title_en, label: Willkommen – Titel (Englisch), type: string }
+      - { name: welcome_sub_de, label: Willkommen – Untertitel kursiv (Deutsch), type: string }
+      - { name: welcome_sub_en, label: Willkommen – Untertitel kursiv (Englisch), type: string }
+      - { name: intro_de, label: Willkommen – Text (Deutsch), type: text }
+      - { name: intro_en, label: Willkommen – Text (Englisch), type: text }
+      - { name: intro_image, label: Willkommen – Bild, type: image }
+      - name: stats
+        label: Startseite – Zahlen
+        type: object
+        list: true
+        fields:
+          - { name: value, label: Zahl, type: string }
+          - { name: label_de, label: Text (Deutsch), type: string }
+          - { name: label_en, label: Text (Englisch), type: string }
+      - { name: about_title_de, label: Über-mich-Teaser – Titel (Deutsch), type: string }
+      - { name: about_title_en, label: Über-mich-Teaser – Titel (Englisch), type: string }
+      - { name: about_text_de, label: Über-mich-Teaser – Text (Deutsch), type: text }
+      - { name: about_text_en, label: Über-mich-Teaser – Text (Englisch), type: text }
+      - { name: contact_lead_de, label: Kontaktseite – Einleitung (Deutsch), type: text }
+      - { name: contact_lead_en, label: Kontaktseite – Einleitung (Englisch), type: text }
+      - { name: show_prototype_note, label: Hinweis „Prototyp“ unten links anzeigen, type: boolean }
+
+  # ---------------- Projekte ----------------
   - name: projects
     label: Projekte
     type: file
@@ -12,17 +73,15 @@ content:
         label: Projekte
         type: object
         list:
-          collapsible:
-            collapsed: true
-            summary: "{fields.title_de}"
+          collapsible: { collapsed: true, summary: "{fields.title_de}" }
         fields:
           - name: id
-            label: Kurzname (für die Adresse, ohne Leerzeichen)
+            label: Kurzname (für die Adresse, nur a-z, 0-9 und -)
             type: string
             required: true
             pattern: ^[a-z0-9-]+$
           - name: cat
-            label: Bereich
+            label: Bereich (Schlüssel aus „Bereiche“)
             type: select
             required: true
             options:
@@ -32,51 +91,125 @@ content:
                 - { value: vis, label: "Visualisierung" }
                 - { value: auto, label: "BIM-Automatisierung" }
                 - { value: modell, label: "Modellbau" }
-          - name: title_de
-            label: Titel (Deutsch)
+          - { name: title_de, label: Titel (Deutsch), type: string, required: true }
+          - { name: title_en, label: Titel (Englisch), type: string }
+          - { name: meta_de, label: Kurzinfo (Deutsch), type: string }
+          - { name: meta_en, label: Kurzinfo (Englisch), type: string }
+          - { name: ort, label: Ort, type: string }
+          - { name: jahr, label: Jahr, type: string }
+          - { name: buero, label: Büro / Rahmen, type: string }
+          - { name: role_de, label: Meine Rolle (Deutsch), type: string }
+          - { name: role_en, label: Meine Rolle (Englisch), type: string }
+          - { name: area, label: Größe / Fläche, type: string }
+          - { name: desc_de, label: Beschreibung (Deutsch), type: text }
+          - { name: desc_en, label: Beschreibung (Englisch), type: text }
+          - { name: tags, label: Software, type: string, list: true }
+          - { name: cover, label: Titelbild, type: image }
+          - { name: images, label: Projektbilder, type: image, list: true }
+
+  # ---------------- Bereiche ----------------
+  - name: disciplines
+    label: Bereiche
+    type: file
+    path: data/disciplines.json
+    fields:
+      - name: disciplines
+        label: Bereiche
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{fields.title_de}" }
+        fields:
+          - name: key
+            label: Schlüssel (nicht ändern – bim, entwurf, vis, auto, modell)
             type: string
             required: true
-          - name: title_en
-            label: Titel (Englisch)
-            type: string
-          - name: meta_de
-            label: Kurzinfo (Deutsch)
-            type: string
-          - name: meta_en
-            label: Kurzinfo (Englisch)
-            type: string
-          - name: ort
-            label: Ort
-            type: string
-          - name: jahr
-            label: Jahr
-            type: string
-          - name: buero
-            label: Büro / Rahmen
-            type: string
-          - name: role_de
-            label: Meine Rolle (Deutsch)
-            type: string
-          - name: role_en
-            label: Meine Rolle (Englisch)
-            type: string
-          - name: area
-            label: Größe / Fläche
-            type: string
-          - name: desc_de
-            label: Beschreibung (Deutsch)
-            type: text
-          - name: desc_en
-            label: Beschreibung (Englisch)
-            type: text
-          - name: tags
-            label: Software
-            type: string
-            list: true
-          - name: cover
-            label: Titelbild
-            type: image
-          - name: images
-            label: Projektbilder
-            type: image
-            list: true
+          - { name: title_de, label: Name (Deutsch), type: string }
+          - { name: title_en, label: Name (Englisch), type: string }
+          - { name: text_de, label: Kurztext (Deutsch), type: text }
+          - { name: text_en, label: Kurztext (Englisch), type: text }
+          - { name: image, label: Bild, type: image }
+
+  # ---------------- Lebenslauf ----------------
+  - name: cv
+    label: Über mich & Lebenslauf
+    type: file
+    path: data/cv.json
+    fields:
+      - { name: subtitle_de, label: Untertitel (Deutsch), type: string }
+      - { name: subtitle_en, label: Untertitel (Englisch), type: string }
+      - { name: portrait, label: Porträtfoto, type: image }
+      - { name: lead_de, label: Einleitungssatz (Deutsch), type: text }
+      - { name: lead_en, label: Einleitungssatz (Englisch), type: text }
+      - { name: profile_de, label: Profiltext (Deutsch), type: text }
+      - { name: profile_en, label: Profiltext (Englisch), type: text }
+      - name: facts
+        label: Kennzahlen
+        type: object
+        list: true
+        fields:
+          - { name: value, label: Wert, type: string }
+          - { name: label_de, label: Text (Deutsch), type: string }
+          - { name: label_en, label: Text (Englisch), type: string }
+      - name: jobs
+        label: Berufserfahrung & Ausbildung
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{fields.time} – {fields.org}" }
+        fields:
+          - { name: time, label: Zeitraum, type: string }
+          - { name: title_de, label: Position (Deutsch), type: string }
+          - { name: title_en, label: Position (Englisch), type: string }
+          - { name: org, label: Büro / Hochschule · Ort, type: string }
+          - { name: text_de, label: Beschreibung (Deutsch), type: text }
+          - { name: text_en, label: Beschreibung (Englisch), type: text }
+      - name: skills
+        label: Kenntnisse
+        type: object
+        list: true
+        fields:
+          - { name: label_de, label: Bereich (Deutsch), type: string }
+          - { name: label_en, label: Bereich (Englisch), type: string }
+          - { name: value, label: Werkzeuge, type: string }
+      - name: courses
+        label: Weiterbildung & Zertifikate
+        type: object
+        list: true
+        fields:
+          - { name: year, label: Jahr, type: string }
+          - { name: title_de, label: Titel (Deutsch), type: string }
+          - { name: title_en, label: Titel (Englisch), type: string }
+          - { name: org, label: Anbieter · Ort, type: string }
+      - { name: references_note_de, label: Hinweis Zeugnisse (Deutsch), type: string }
+      - { name: references_note_en, label: Hinweis Zeugnisse (Englisch), type: string }
+
+  # ---------------- Automatisierung ----------------
+  - name: automation
+    label: Automatisierung
+    type: file
+    path: data/automation.json
+    fields:
+      - { name: github_url, label: GitHub-Link (optional), type: string }
+      - name: cases
+        label: Fallstudien
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{fields.title_de}" }
+        fields:
+          - { name: title_de, label: Titel (Deutsch), type: string }
+          - { name: title_en, label: Titel (Englisch), type: string }
+          - { name: kpi, label: "Ergebnis groß, z. B. −30 %", type: string }
+          - { name: kpi_label_de, label: Text zum Ergebnis (Deutsch), type: string }
+          - { name: kpi_label_en, label: Text zum Ergebnis (Englisch), type: string }
+          - { name: problem_de, label: Problem (Deutsch), type: text }
+          - { name: problem_en, label: Problem (Englisch), type: text }
+          - { name: solution_de, label: Lösung (Deutsch), type: text }
+          - { name: solution_en, label: Lösung (Englisch), type: text }
+          - { name: result_de, label: Ergebnis (Deutsch), type: text }
+          - { name: result_en, label: Ergebnis (Englisch), type: text }
+          - { name: tools, label: Werkzeuge, type: string, list: true }
+          - { name: image, label: Bild oder GIF, type: image }
+          - name: video
+            label: Video (optional, MP4 – ersetzt das Bild)
+            type: file
+            options: { media: bilder }
+          - { name: project_id, label: Kurzname des zugehörigen Projekts (optional), type: string }

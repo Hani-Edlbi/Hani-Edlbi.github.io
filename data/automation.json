@@ -1,0 +1,68 @@
+{
+  "github_url": "",
+  "cases": [
+    {
+      "title_de": "AutoCAD-Skriptbibliothek",
+      "title_en": "AutoCAD script library",
+      "kpi": "−30 %",
+      "kpi_label_de": "weniger manuelle Bearbeitungszeit",
+      "kpi_label_en": "less manual editing time",
+      "problem_de": "Wiederkehrende Zeichenarbeiten (Layer bereinigen, Blöcke ersetzen, Daten nach Excel exportieren) kosteten bei rund 60 Ausführungsplänen viel Zeit.",
+      "problem_en": "Repetitive drafting work (cleaning layers, replacing blocks, exporting data to Excel) took a lot of time across about 60 construction drawings.",
+      "solution_de": "Rund 120 eigene AutoLISP-Skripte, die diese Schritte automatisch erledigen.",
+      "solution_en": "Around 120 custom AutoLISP scripts that do these steps automatically.",
+      "result_de": "Ca. 30 % weniger manuelle Bearbeitungszeit, einheitlichere Pläne.",
+      "result_en": "About 30% less manual editing time and more consistent drawings.",
+      "tools": [
+        "AutoLISP",
+        "AutoCAD",
+        "Excel"
+      ],
+      "image": "/bilder/projektseiten/04-bim-cad-automatisierung-1.jpg",
+      "video": "",
+      "project_id": "04-bim-cad-automatisierung"
+    },
+    {
+      "title_de": "Höhensysteme NHN/NN umrechnen",
+      "title_en": "Converting NHN/NN height systems",
+      "kpi": "−40 %",
+      "kpi_label_de": "schnellerer Abgleich",
+      "kpi_label_en": "faster alignment",
+      "problem_de": "Punktwolken aus 3D-Laserscans und historische Pläne aus den 1960ern nutzten unterschiedliche Höhensysteme.",
+      "problem_en": "Point clouds from 3D laser scans and historic plans from the 1960s used different height systems.",
+      "solution_de": "Eigene Skripte rechnen Höhen zwischen NHN und NN automatisch um.",
+      "solution_en": "Custom scripts convert heights between NHN and NN automatically.",
+      "result_de": "Abgleichzeit um ca. 40 % reduziert.",
+      "result_en": "Alignment time cut by about 40%.",
+      "tools": [
+        "Python",
+        "ReCap Pro",
+        "Revit"
+      ],
+      "image": "/bilder/projektseiten/04-bim-cad-automatisierung-2.jpg",
+      "video": "",
+      "project_id": "04-bim-cad-automatisierung"
+    },
+    {
+      "title_de": "Modellprüfung mit pyRevit",
+      "title_en": "Model checking with pyRevit",
+      "kpi": "[…]",
+      "kpi_label_de": "[Ergebnis ergänzen]",
+      "kpi_label_en": "[add result]",
+      "problem_de": "[Welches Problem gab es bei der Modellprüfung?]",
+      "problem_en": "[What was the problem with model checking?]",
+      "solution_de": "[Was macht dein pyRevit-Tool?]",
+      "solution_en": "[What does your pyRevit tool do?]",
+      "result_de": "[Welche Zeit oder Fehler spart es?]",
+      "result_en": "[How much time or how many errors does it save?]",
+      "tools": [
+        "pyRevit",
+        "Python",
+        "Revit"
+      ],
+      "image": "/bilder/projektseiten/04-bim-cad-automatisierung-3.jpg",
+      "video": "",
+      "project_id": "04-bim-cad-automatisierung"
+    }
+  ]
+}

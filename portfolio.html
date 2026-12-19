@@ -14,7 +14,7 @@
   <section class="ph">
     <div class="bgimg"><img src="bilder/karten/12-lusail-plaza-towers.jpg" alt=""></div>
     <div class="txt">
-      <div class="eyebrow" data-en="Five disciplines">Fünf Bereiche</div>
+      <div class="eyebrow" id="disc-count"></div>
       <h1><span class="row"><span>Portfolio</span></span><span class="row"><span class="serif">Hani Edlbi</span></span></h1>
       <p class="ph-sub" data-en="A selection by discipline. Every project has its own page with images and details.">Eine Auswahl nach Bereichen. Jedes Projekt hat eine eigene Seite mit Bildern und Details.</p>
     </div>
@@ -22,17 +22,19 @@
   <div id="pfs"></div>
   <div class="pdf-band" data-reveal>
     <div><div class="eyebrow" data-en="Download">Download</div><h3 style="margin-top:10px" data-en="The complete portfolio as PDF">Das komplette Portfolio als PDF</h3></div>
-    <div class="btns"><a href="#" class="btn gold" data-en="Portfolio PDF">Portfolio PDF</a><a href="#" class="btn" data-en="CV PDF">Lebenslauf PDF</a></div>
+    <div class="btns"><a href="#" data-link="portfolio" class="btn gold" data-en="Portfolio PDF">Portfolio PDF</a><a href="#" data-link="cv" class="btn" data-en="CV PDF">Lebenslauf PDF</a></div>
   </div>
 </main>
 <footer id="footer"></footer>
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/lenis.min.js"></script>
+<script src="js/fallback.js"></script>
 <script src="js/data.js"></script>
 <script src="js/common.js"></script>
 <script>
 function render(){
+  const n=Object.keys(CATS).length; $("#disc-count").textContent = n+(LANG==="de"?" Bereiche":" disciplines");
   $("#pfs").innerHTML = Object.entries(CATS).map(([k,c],i)=>{
     const list = P.filter(p=>p.cat===k);
     const pics = list.slice(0,3);

@@ -1,0 +1,120 @@
+{
+  "subtitle_de": "BIM-Architekt · Ausführungs- & Bestandsplanung · BKI-Kostenplaner DIN 276 | 277 · ORCA AVA",
+  "subtitle_en": "BIM architect · construction & as-built planning · cost planning DIN 276 | 277 · ORCA AVA",
+  "portrait": "/bilder/profilbild.jpg",
+  "lead_de": "Architekt mit rund sechs Jahren Berufserfahrung in internationalen Büros in Berlin, London und Dubai.",
+  "lead_en": "Architect with around six years of experience in international offices in Berlin, London and Dubai.",
+  "profile_de": "Schwerpunkt auf der Ausführungs- und Bestandsplanung (HOAI LPH 1–6) sowie der BIM-Modellierung und Koordination, insbesondere bei öffentlichen Infrastrukturprojekten und im Hochbau. Fundierte Kenntnisse in openBIM, Kostenermittlung nach DIN 276 und AVA, ergänzt durch Erfahrung mit 3D-Laserscandaten und CAD-Automatisierung zur Optimierung von Planungsprozessen.",
+  "profile_en": "Focus on construction and as-built planning (HOAI 1–6), BIM modelling and coordination, especially for public infrastructure and building construction. Solid knowledge of openBIM, cost planning to DIN 276 and tendering, plus experience with 3D laser-scan data and CAD automation to speed up planning workflows.",
+  "facts": [
+    {
+      "value": "6+",
+      "label_de": "Jahre Erfahrung",
+      "label_en": "Years of experience"
+    },
+    {
+      "value": "3",
+      "label_de": "Länder",
+      "label_en": "Countries worked in"
+    },
+    {
+      "value": "C1",
+      "label_de": "Deutsch & Englisch",
+      "label_en": "German & English"
+    }
+  ],
+  "jobs": [
+    {
+      "time": "11.2024 – 02.2026",
+      "title_de": "Architekt",
+      "title_en": "Architect",
+      "org": "Schmidt & Pütz Planungsgesellschaft mbH · Berlin",
+      "text_de": "Ausführungsplanung (LPH 5) und AVA (LPH 6) für die Entwässerungssanierung am Berliner Hauptbahnhof; BIM-Bestandsmodell des U-Bahnhofs Studentenstadt München aus ca. 100 Mio. Laserscan-Punkten; rund 120 AutoLISP-Skripte zur Automatisierung.",
+      "text_en": "Construction documents (HOAI 5) and tendering (HOAI 6) for the drainage renovation at Berlin Central Station; BIM as-built model of Munich's Studentenstadt station from ~100 million laser-scan points; around 120 AutoLISP scripts for automation."
+    },
+    {
+      "time": "02.2021 – 02.2022",
+      "title_de": "Architekt",
+      "title_en": "Architect",
+      "org": "Plustudios · London",
+      "text_de": "Zeichnungen, 3D-Modelle und V-Ray-Renderings für über 15 Architektur- und Innenarchitekturprojekte.",
+      "text_en": "Drawings, 3D models and V-Ray renderings for more than 15 architecture and interior projects."
+    },
+    {
+      "time": "10.2018 – 09.2020",
+      "title_de": "Junior Architekt",
+      "title_en": "Junior Architect",
+      "org": "Core Studios · Dubai",
+      "text_de": "Design Development für Projekte in Doha, Lusail und Riyadh; technische Zeichnungen, Walkthrough-Animationen und Renderings.",
+      "text_en": "Design development for projects in Doha, Lusail and Riyadh; technical drawings, walkthrough animations and renderings."
+    },
+    {
+      "time": "10.2011 – 03.2019",
+      "title_de": "Bachelor of Architecture",
+      "title_en": "Bachelor of Architecture",
+      "org": "Universität Damaskus",
+      "text_de": "Abschluss von der ZAB anerkannt. Bachelorarbeit: Sportstadt entlang einer Autobahn mit Stadion, Hotel und Freiräumen.",
+      "text_en": "Degree recognised by the German ZAB. Thesis: a sports city along a motorway with stadium, hotel and public spaces."
+    }
+  ],
+  "courses": [
+    {
+      "year": "2026",
+      "title_de": "BIM-Koordinator · openBIM, Solibri, Dalux",
+      "title_en": "BIM Coordinator · openBIM, Solibri, Dalux",
+      "org": "Alfatraining, Berlin"
+    },
+    {
+      "year": "2026",
+      "title_de": "Kostenermittlung, AVA und HOAI",
+      "title_en": "Cost planning, tendering and HOAI",
+      "org": "Alfatraining, Berlin"
+    },
+    {
+      "year": "2024",
+      "title_de": "Deutsch C1 Berufssprachkurs",
+      "title_en": "German C1 professional language course",
+      "org": "BW Bildungswelt, Berlin"
+    },
+    {
+      "year": "2023",
+      "title_de": "BIM-Modeler Revit",
+      "title_en": "BIM Modeler Revit",
+      "org": "WBS Training, Berlin"
+    }
+  ],
+  "skills": [
+    {
+      "label_de": "BIM / CAD",
+      "label_en": "BIM / CAD",
+      "value": "Revit · Archicad · Navisworks · Solibri · AutoCAD · ReCap Pro"
+    },
+    {
+      "label_de": "Normen & Methoden",
+      "label_en": "Standards & methods",
+      "value": "DIN 276 · DIN 277 · WoFlV · BKI · openBIM (IFC, BCF, IDS) · AIA / BAP · HOAI"
+    },
+    {
+      "label_de": "3D & Visualisierung",
+      "label_en": "3D & visualisation",
+      "value": "3ds Max · V-Ray · SketchUp"
+    },
+    {
+      "label_de": "Grafik & Layout",
+      "label_en": "Graphics & layout",
+      "value": "Photoshop · Illustrator · InDesign"
+    },
+    {
+      "label_de": "Automatisierung & Daten",
+      "label_en": "Automation & data",
+      "value": "AutoLISP · pyRevit · Excel · ORCA AVA"
+    },
+    {
+      "label_de": "Sprachen",
+      "label_en": "Languages",
+      "value": "Deutsch C1 · English C1 · العربية"
+    }
+  ],
+  "references_note_de": "Zeugnisse auf Anfrage",
+  "references_note_en": "References on request"
+}

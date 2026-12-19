@@ -20,12 +20,12 @@
   </section>
   <section class="contact-grid">
     <div>
-      <p class="lead" data-reveal data-en="Open to positions in BIM, construction planning and tendering in Berlin and remote.">Offen für Stellen in BIM, Ausführungsplanung und AVA in Berlin und remote.</p>
+      <p class="lead" data-reveal data-s="contact_lead"></p>
       <div class="c-lines" data-reveal>
-        <a href="mailto:hani.edlbi@gmail.com"><small>E-Mail</small>hani.edlbi@gmail.com</a>
-        <a href="https://www.linkedin.com/in/hani-edlbi" target="_blank" rel="noopener"><small>LinkedIn</small>/in/hani-edlbi ↗</a>
-        <span><small data-en="Location">Standort</small><span data-en="Berlin, Germany">Berlin, Deutschland</span></span>
-        <a href="#"><small data-en="CV">Lebenslauf</small><span data-en="Download PDF ↓">PDF herunterladen ↓</span></a>
+        <a data-link="email" href="#"><small>E-Mail</small><span data-s="email"></span></a>
+        <a data-link="linkedin" href="#" target="_blank" rel="noopener"><small>LinkedIn</small><span>LinkedIn ↗</span></a>
+        <span><small data-en="Location">Standort</small><span data-s="location"></span></span>
+        <a href="#" data-link="cv"><small data-en="CV">Lebenslauf</small><span data-en="Download PDF ↓">PDF herunterladen ↓</span></a>
       </div>
     </div>
     <form class="cf" id="cf" data-reveal>
@@ -50,6 +50,7 @@
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/lenis.min.js"></script>
+<script src="js/fallback.js"></script>
 <script src="js/data.js"></script>
 <script src="js/common.js"></script>
 <script>
@@ -59,7 +60,7 @@ $("#cf").addEventListener("submit",e=>{
   e.preventDefault();
   const f=new FormData(e.target);
   const body=`${f.get("msg")}\n\n${f.get("name")} · ${f.get("email")}`;
-  location.href=`mailto:hani.edlbi@gmail.com?subject=${encodeURIComponent(f.get("topic")+" – "+f.get("name"))}&body=${encodeURIComponent(body)}`;
+  location.href=`mailto:${SITE.email}?subject=${encodeURIComponent(f.get("topic")+" – "+f.get("name"))}&body=${encodeURIComponent(body)}`;
   $("#fmsg").textContent = LANG==="de" ? "Dein E-Mail-Programm öffnet sich mit der Nachricht." : "Your email app opens with the message.";
 });
 revealAll(); heroIntro(); arrive();

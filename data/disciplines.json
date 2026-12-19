@@ -1,0 +1,44 @@
+{
+  "disciplines": [
+    {
+      "key": "bim",
+      "title_de": "BIM & Planung",
+      "title_en": "BIM & Planning",
+      "text_de": "Bestandsmodelle, Ausführungsplanung, Automatisierung.",
+      "text_en": "As-built models, construction documents, automation.",
+      "image": "/bilder/karten/01-ubahnhof-studentenstadt.jpg"
+    },
+    {
+      "key": "entwurf",
+      "title_de": "Entwurf & Wettbewerb",
+      "title_en": "Design & Competition",
+      "text_de": "Konzeptstudien und internationale Wettbewerbe.",
+      "text_en": "Concept studies and international competitions.",
+      "image": "/bilder/karten/06-das-hochhaus.jpg"
+    },
+    {
+      "key": "vis",
+      "title_de": "Visualisierung",
+      "title_en": "Visualisation",
+      "text_de": "Renderings und Animationen für Doha, Lusail und Riyadh.",
+      "text_en": "Renderings and animations for Doha, Lusail and Riyadh.",
+      "image": "/bilder/karten/10-waterfront-hotel.jpg"
+    },
+    {
+      "key": "auto",
+      "title_de": "BIM-Automatisierung",
+      "title_en": "BIM Automation",
+      "text_de": "Eigene Skripte und Tools, die Planungsprozesse beschleunigen.",
+      "text_en": "Custom scripts and tools that speed up planning workflows.",
+      "image": "/bilder/karten/04-bim-cad-automatisierung.jpg"
+    },
+    {
+      "key": "modell",
+      "title_de": "Modellbau",
+      "title_en": "Physical Models",
+      "text_de": "Handgefertigte Architekturmodelle.",
+      "text_en": "Hand-made architectural models.",
+      "image": "/bilder/karten/17-architekturmodelle.jpg"
+    }
+  ]
+}

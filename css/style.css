@@ -337,3 +337,4 @@ form.cf{display:grid;gap:22px}
 .cf button{justify-self:start}
 .form-msg{color:var(--gold-l);min-height:20px;font-size:14px}
 @media(max-width:860px){.contact-grid{grid-template-columns:1fr}.cf .row2{grid-template-columns:1fr}}
+a.missing{opacity:.45;cursor:not-allowed}

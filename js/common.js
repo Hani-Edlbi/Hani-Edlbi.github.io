@@ -1,3 +1,6 @@
+// Sicherheitsnetz: falls ein Skriptfehler auftritt, Ladebildschirm/Vorhang trotzdem entfernen
+(function(){function unblock(){document.querySelectorAll("#loader").forEach(e=>e.remove());const c=document.getElementById("curtain");if(c)c.style.display="none";document.documentElement.classList.remove("lenis-stopped");if(window.lenis)try{lenis.start()}catch(e){}}
+window.addEventListener("error",unblock);setTimeout(()=>{if(document.getElementById("loader"))unblock()},7000);})();
 // Gemeinsames Verhalten aller Seiten: Sprache, Header, Cursor, sanftes Scrollen, Seitenübergänge.
 (function(){
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];

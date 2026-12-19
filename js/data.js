@@ -6,7 +6,7 @@ function load(name){
   if(location.protocol.startsWith("http")){
     try{
       const x=new XMLHttpRequest(); x.open("GET","data/"+name+".json?v="+Date.now(),false); x.send();
-      if(x.status===200) return JSON.parse(x.responseText);
+      if(x.status===200){ const d=JSON.parse(x.responseText); return Object.assign({}, FB[name]||{}, d||{}); }
     }catch(e){ console.warn("data/"+name+".json not loaded", e); }
   }
   return FB[name] || {};

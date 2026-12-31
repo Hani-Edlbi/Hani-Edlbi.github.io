@@ -43,7 +43,7 @@ function render(animate){
   $("#grid").innerHTML = list.length ? list.map(p=>`
     <a class="grid-card" href="projekt.html?p=${p.id}">
       <div class="clip"><img src="${img(p.cover)}" alt="" loading="lazy"><span class="badge">${catOf(p)}</span></div>
-      <div class="row2"><div><h3>${tr(p)}</h3><small>${[p.jahr,p.ort].filter(x=>x!=="[…]").join(" · ") || metaOf(p)}</small></div><span class="arrow">→</span></div>
+      <div class="row2"><div><h3>${tr(p)}</h3><small>${[p.jahr,p.ort].filter(x=>x!=="[…]").join(" · ") || metaOf(p)}</small></div><span class="arrow"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width=".95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3H13v3.5M13 3 9 7M6.5 13H3V9.5M3 13l4-4"/></svg></span></div>
     </a>`).join("") : `<div class="empty">${LANG==="de"?"Keine Projekte gefunden.":"No projects found."}</div>`;
   $("#count").textContent = list.length + (LANG==="de" ? (list.length===1?" Projekt":" Projekte") : (list.length===1?" project":" projects"));
   if(MOTION && animate) gsap.from(".grid-card",{y:50,opacity:0,stagger:.06,duration:.9,ease:"power3.out"});

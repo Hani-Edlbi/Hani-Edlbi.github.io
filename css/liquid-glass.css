@@ -166,7 +166,7 @@ html[data-cards="apple"] .card .no{position:absolute;top:var(--pad);right:var(--
   min-width:44px;height:44px;display:grid;place-items:center;border-radius:999px;color:var(--cream);font-size:14px}
 html[data-cards="apple"] .grid-card .arrow{position:absolute;top:var(--pad);right:var(--pad);z-index:4;border:0;color:var(--cream);
   transition:transform .6s var(--spring), background .4s}
-html[data-cards="apple"] .grid-card:hover .arrow{background:rgba(255,255,255,.28);color:var(--cream);transform:rotate(-45deg) scale(1.08)}
+html[data-cards="apple"] .grid-card:hover .arrow{background:rgba(255,255,255,.28);color:var(--cream);transform:scale(1.08)}
 html[data-cards="apple"] .grid-card .badge{left:var(--pad);top:var(--pad);height:44px;display:flex;align-items:center;padding:0 16px;border:0;background:var(--glass-fill);
   -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);z-index:4}
 html[data-cards="apple"] .grid-card .row2{padding:16px 6px 0}

@@ -34,9 +34,6 @@ nav{display:flex;align-items:center;gap:30px;font-size:13px;letter-spacing:.08em
 nav a{position:relative;padding:6px 0}
 nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold-l);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
 nav a:hover::after{transform:scaleX(1);transform-origin:left}
-.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.lang button{padding:6px 12px;font-size:12px;letter-spacing:.12em;color:var(--muted)}
-.lang button.on{background:var(--cream);color:var(--bg)}
 @media(max-width:860px){nav a{display:none}}
 
 /* Hero */
@@ -332,3 +329,7 @@ form.cf{display:grid;gap:22px}
 .form-msg{color:var(--gold-l);min-height:20px;font-size:14px}
 @media(max-width:860px){.contact-grid{grid-template-columns:1fr}.cf .row2{grid-template-columns:1fr}}
 a.missing{opacity:.45;cursor:not-allowed}
+/* Handy: nichts darf breiter als der Bildschirm werden, sonst rutscht die Titelleiste aus dem Bild */
+.pf>*,.pf-imgs>*{min-width:0}
+@media(max-width:480px){.pf h2{font-size:min(40px,9.2vw)}}
+@media(max-width:860px){.prev-next{flex-wrap:wrap;gap:12px 24px}}

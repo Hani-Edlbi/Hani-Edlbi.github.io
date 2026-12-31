@@ -6,7 +6,7 @@
   // Festgelegter Stil: Weißglas + Apple-Karten. Andere Varianten nur zum Testen über die Adresse:
   // z. B. projekte.html?stil=1 zeigt den Umschalter, ?lg=hell&cards=kachel wählt direkt eine Variante.
   const qs=new URLSearchParams(location.search);
-  const state={lg: qs.get("lg")||"weiss", cards: qs.get("cards")||"apple"};
+  const state={lg: qs.get("lg")||root.dataset.lg||"weiss", cards: qs.get("cards")||"apple"};
   const apply=()=>{root.dataset.lg=state.lg;root.dataset.cards=state.cards;
     $$("#lg-switch button").forEach(b=>b.classList.toggle("on",state[b.dataset.k]===b.dataset.v));};
   document.body.insertAdjacentHTML("beforeend",'<div id="lg-edge"></div>');

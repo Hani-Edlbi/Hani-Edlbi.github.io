@@ -76,15 +76,76 @@ header#hdr nav a{padding:9px 14px;border-radius:999px;transition:background .35s
 header#hdr nav a::after{display:none}
 header#hdr nav a:hover{background:rgba(255,255,255,.08)}
 header#hdr nav a.cur{background:rgba(255,255,255,.13);color:var(--cream)}
-header#hdr .lang{margin-left:6px;border:0;background:rgba(0,0,0,.18);padding:3px}
-header#hdr .lang button{border-radius:999px;transition:background .45s var(--spring), color .3s}
-header#hdr .lang button.on{background:var(--gold);color:#0D0D0D}
-/* Beim Runterscrollen: am Computer bleibt die Leiste lang, nur auf dem Handy zieht sie sich zusammen */
+/* Am Computer bleibt die Leiste beim Scrollen lang; auf dem Handy siehe "Handy" unten */
 header#hdr.hide{transform:none}
-@media(max-width:860px){
-  header#hdr.hide{width:min(300px, calc(100% - 28px))}
-  header#hdr.hide .lang{margin-left:0}
+header#hdr .brand{white-space:nowrap}
+header#hdr .here, header#hdr .burger{display:none}
+.flag{display:block;width:24px;height:24px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+.lang-btn{display:flex;align-items:center;gap:4px;height:44px;padding:0 8px;margin-left:4px;border-radius:999px}
+.lang-btn>svg:last-child{width:16px;height:16px;transition:transform .3s var(--ease)}
+.lang-btn[aria-expanded="true"]>svg:last-child{transform:rotate(180deg)}
+html[lang="de"] .lang-btn .flag:nth-child(2), html[lang="en"] .lang-btn .flag:nth-child(1){display:none}
+.theme-btn{position:relative;flex:none;margin-left:4px;width:72px;height:36px;padding:0 9px;border-radius:999px;background:rgba(0,0,0,.22);display:flex;align-items:center;justify-content:space-between}
+.theme-btn svg{position:relative;width:18px;height:18px;transition:color .3s}
+.theme-btn i{position:absolute;left:3px;top:3px;width:30px;height:30px;border-radius:50%;background:var(--gold);transition:translate .45s var(--spring)}
+.theme-btn svg:nth-of-type(1){color:#0D0D0D}
+html[data-lg="hell"] .theme-btn{background:rgba(26,35,50,.12)}
+html[data-lg="hell"] .theme-btn i{translate:36px 0}
+html[data-lg="hell"] .theme-btn svg:nth-of-type(1){color:inherit}
+html[data-lg="hell"] .theme-btn svg:nth-of-type(2){color:#0D0D0D}
+:is(#hdr,#menu,#lang-menu) :is(button,a):focus-visible{outline:2px solid var(--gold-l);outline-offset:2px}
+
+/* Dunkles bzw. helles Liquid Glass für Sprachmenü und Handy-Menü */
+#menu, #lang-menu{--panel:rgba(14,21,33,.6);background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,0) 34%,rgba(255,255,255,.04)),var(--panel);
+  -webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);
+  border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 0 26px rgba(255,255,255,.07),0 24px 60px -16px rgba(0,0,0,.65)}
+html[data-lg="hell"] #menu, html[data-lg="hell"] #lang-menu{--panel:rgba(240,244,248,.62);border-color:rgba(255,255,255,.6);box-shadow:inset 0 0 26px rgba(255,255,255,.35),0 24px 60px -18px rgba(26,35,50,.45)}
+#lang-menu{position:fixed;z-index:55;width:176px;padding:6px;border-radius:24px}
+#lang-menu[hidden]{display:none}
+#lang-menu button{position:relative;z-index:4;display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border-radius:18px;font-size:14px;transition:background .3s}
+#lang-menu button:hover{background:rgba(255,255,255,.1)}
+#lang-menu button.on{background:rgba(255,255,255,.17)}
+html[data-lg="hell"] #lang-menu button.on{background:rgba(255,255,255,.8)}
+
+/* ---------- Handy ---------- */
+#menu-shade{position:fixed;inset:0;z-index:69;background:rgba(10,15,24,.34);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#menu{position:fixed;z-index:70;top:10px;right:10px;bottom:10px;width:min(300px, calc(100vw - 56px));padding:12px 22px calc(20px + env(safe-area-inset-bottom));
+  border-radius:36px;display:flex;flex-direction:column;overflow-y:auto;translate:calc(100% + 24px) 0;visibility:hidden;transition:translate .5s var(--ease),visibility .5s}
+#menu::after{inset:0}
+.menu-open #menu{translate:0 0;visibility:visible;transition:translate .5s var(--ease),visibility 0s}
+.menu-open #menu-shade{opacity:1;visibility:visible}
+html.menu-open, .menu-open body{overflow:hidden}
+#menu>*{position:relative;z-index:4}
+#menu .menu-top{display:flex;justify-content:flex-end;margin-right:-10px}
+#menu .menu-close, header#hdr .burger{width:44px;height:44px;border-radius:50%;place-items:center}
+#menu .menu-close{display:grid}
+#menu .menu-close svg, header#hdr .burger svg{width:24px;height:24px}
+#menu nav{display:flex;flex-direction:column;align-items:stretch;gap:0;margin-top:8px;letter-spacing:0}
+#menu nav a{display:flex;align-items:center;min-height:54px;padding:0 2px;border-bottom:1px solid var(--line);font:400 20px Archivo,sans-serif}
+#menu nav a::after{display:none}
+#menu nav a.cur{font-weight:500}
+#menu nav a.cur::before{content:"";width:7px;height:7px;margin-right:10px;border-radius:50%;background:var(--gold)}
+#menu .menu-foot{margin-top:auto;padding-top:28px;display:flex;align-items:center;justify-content:space-between}
+#menu .flags{display:flex;gap:4px;margin-left:-5px}
+#menu .flags button{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;opacity:.6;transition:opacity .3s}
+#menu .flags .flag{box-sizing:content-box;width:34px;height:34px;padding:2px;border:2px solid transparent;box-shadow:none;transition:border-color .3s}
+#menu .flags button.on{opacity:1}
+#menu .flags button.on .flag{border-color:var(--gold)}
+#menu .theme-btn{height:44px;width:84px;padding:0 13px}
+#menu .theme-btn i{width:38px;height:38px}
+html[data-lg="hell"] #menu .theme-btn i{translate:40px 0}
+@media(max-width:960px){
+  header#hdr, header#hdr.solid{padding:4px 4px 4px 16px;gap:0;justify-content:flex-start;top:calc(14px + env(safe-area-inset-top))}
+  header#hdr nav{margin-left:auto}
+  header#hdr nav a, header#hdr .lang-btn, header#hdr .theme-btn{display:none}
+  header#hdr .burger{display:grid}
+  header#hdr .brand{gap:10px;letter-spacing:.14em;font-size:13px}
+  header#hdr .brand img{width:26px;height:26px}
+  header#hdr.away .here{display:block;min-width:0;margin-left:10px;padding-left:10px;border-left:1px solid var(--muted);font-size:13px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header#hdr.hide{width:min(348px, calc(100% - 28px))}
 }
+@media(max-width:350px){header#hdr.away .brand img{display:none}}
+@media(prefers-reduced-motion:reduce){#menu,#menu-shade,.theme-btn i{transition:none}}
 
 /* Scroll-Kanten-Effekt: Inhalt unter der Leiste wird weich ausgeblendet */
 #lg-edge{position:fixed;left:0;right:0;top:0;height:96px;z-index:49;pointer-events:none;
@@ -151,7 +212,7 @@ html[data-lg="weiss"] body::before{
     radial-gradient(30vmax 26vmax at 50% 5%, rgba(80,120,190,.45), transparent 70%);
 }
 html[data-lg="hell"]{
-  --bg:#E8EDF2; --cream:#0D0D0D; --muted:#4F6172; --line:rgba(13,13,13,.14);
+  --gold-l:#86611A; --bg:#E8EDF2; --cream:#0D0D0D; --muted:#4F6172; --line:rgba(13,13,13,.14);
   --glass-fill: rgba(255,255,255,.42); --glass-fill-strong: rgba(255,255,255,.6);
   --glass-hair: rgba(255,255,255,.5); --rim:#fff; --rim-soft:rgba(255,255,255,.7);
 }
@@ -165,14 +226,16 @@ html[data-lg="hell"] .lg{box-shadow: 0 12px 30px -14px rgba(26,35,50,.35), 0 2px
 html[data-lg="hell"] #lg-edge{background:linear-gradient(rgba(232,237,242,.7), rgba(232,237,242,0))}
 html[data-lg="hell"] header#hdr nav a:hover{background:rgba(26,35,50,.06)}
 html[data-lg="hell"] header#hdr nav a.cur{background:rgba(26,35,50,.08);color:#1A2332}
-html[data-lg="hell"] header#hdr .lang{background:rgba(26,35,50,.06)}
 html[data-lg="hell"] .brand img{filter:invert(1) brightness(.25)}
 html[data-lg="hell"] .filters.lg button.on{background:#1A2332;color:#F2F2F2}
 /* Bedienelemente über Fotos bleiben hell auf dunklem Glas */
 html[data-lg="hell"] .card .no, html[data-lg="hell"] .grid-card .arrow, html[data-lg="hell"] .grid-card .badge{--glass-fill:rgba(26,35,50,.28);color:#F2F2F2}
 html[data-lg="hell"] #hero, html[data-lg="hell"] #cats, html[data-lg="hell"] .pd-hero,
-html[data-lg="hell"] .ph, html[data-lg="hell"] #fan{--cream:#F2F2F2; --muted:#AABCCA; --bg:#1A2332; color:#F2F2F2}
-html[data-lg="hell"] footer{background:#1A2332;color:#F2F2F2}
+html[data-lg="hell"] .ph, html[data-lg="hell"] #fan, html[data-lg="hell"] .next-proj{--gold-l:#D9B068; --cream:#F2F2F2; --muted:#AABCCA; --bg:#1A2332; color:#F2F2F2}
+html[data-lg="hell"] #fan{background:#1A2332}
+html[data-lg="hell"] footer{--ink:#F2F2F2;background:#1A2332;color:#F2F2F2}
+html[data-lg="hell"] footer .eyebrow-dark{color:#AABCCA}
+html[data-lg="hell"] footer a:hover:not(.btn){color:#D9B068}
 
 /* ---------- Umschalter (nur mit ?stil=1 in der Adresse) ---------- */
 #lg-switch{position:fixed;right:14px;bottom:14px;z-index:95;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:24px;

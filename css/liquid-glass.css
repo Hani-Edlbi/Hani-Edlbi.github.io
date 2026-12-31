@@ -191,5 +191,4 @@ html[data-lg="hell"] footer{background:#1A2332;color:#F2F2F2}
 .search.lg{border:1px solid var(--glass-hair);border-radius:999px}
 /* Elemente über Fotos: immer dunkles Glas, damit die Schrift lesbar bleibt */
 html[data-lg="weiss"] .card .no, html[data-lg="weiss"] .grid-card .arrow, html[data-lg="weiss"] .grid-card .badge{--glass-fill:rgba(26,35,50,.3)}
-html[data-lg="hell"] #cursor{background:#F2F2F2}
 html[data-lg="hell"] .search input{color:#0D0D0D}

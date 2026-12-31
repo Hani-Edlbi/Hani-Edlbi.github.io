@@ -156,12 +156,6 @@ footer{background:var(--cream);color:var(--ink);padding:14vh 0 5vh;overflow:hidd
 .p-next button:hover{color:var(--gold-l)}
 @media(max-width:860px){.p-head{grid-template-columns:1fr}}
 
-/* Cursor */
-#cursor{position:fixed;left:0;top:0;z-index:90;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--cream);pointer-events:none;mix-blend-mode:difference;display:grid;place-items:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#000;transition:width .4s var(--ease),height .4s var(--ease),margin .4s var(--ease)}
-#cursor.big{width:96px;height:96px;margin:-48px 0 0 -48px;mix-blend-mode:normal}
-#cursor span{opacity:0;transition:opacity .3s}
-#cursor.big span{opacity:1}
-@media(hover:none){#cursor{display:none}}
 
 .proto-note{position:fixed;left:16px;bottom:16px;z-index:60;padding:8px 12px;border-radius:8px;background:rgba(20,28,41,.8);border:1px solid var(--line);font-size:11px;letter-spacing:.08em;color:var(--muted)}
 

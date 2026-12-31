@@ -1,7 +1,7 @@
 // Sicherheitsnetz: falls ein Skriptfehler auftritt, Ladebildschirm/Vorhang trotzdem entfernen
 (function(){function unblock(){document.querySelectorAll("#loader").forEach(e=>e.remove());const c=document.getElementById("curtain");if(c)c.style.display="none";document.documentElement.classList.remove("lenis-stopped");if(window.lenis)try{lenis.start()}catch(e){}}
 window.addEventListener("error",unblock);setTimeout(()=>{if(document.getElementById("loader"))unblock()},7000);})();
-// Gemeinsames Verhalten aller Seiten: Sprache, Header, Cursor, sanftes Scrollen, Seitenübergänge.
+// Gemeinsames Verhalten aller Seiten: Sprache, Header, sanftes Scrollen, Seitenübergänge.
 (function(){
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 window.$ = $; window.$$ = $$;
@@ -34,7 +34,7 @@ if(f) f.innerHTML = `
     <div class="foot-cta"><a href="kontakt.html" class="btn dark" data-en="Write me →">Schreib mir →</a></div>
   </div>
   <div class="foot"><span>© 2026 Hani Edlbi</span><span data-en="Built with care in Berlin">Mit Sorgfalt in Berlin gebaut</span></div>`;
-document.body.insertAdjacentHTML("beforeend",`<div id="curtain"><img src="bilder/logo-hell.png" alt=""></div><div id="cursor"><span data-en="View">Ansehen</span></div>${SITE.show_prototype_note===false?"":`<div class="proto-note" data-en="Prototype · images and text are placeholders">Prototyp · Bilder und Texte sind Platzhalter</div>`}`);
+document.body.insertAdjacentHTML("beforeend",`<div id="curtain"><img src="bilder/logo-hell.png" alt=""></div>${SITE.show_prototype_note===false?"":`<div class="proto-note" data-en="Prototype · images and text are placeholders">Prototyp · Bilder und Texte sind Platzhalter</div>`}`);
 
 // ---------- Language ----------
 // Werte aus data/site.json: S("intro") liefert intro_de oder intro_en
@@ -76,11 +76,6 @@ addEventListener("scroll",()=>{
   lastY=y;
 },{passive:true});
 if(document.body.dataset.solid==="always") $("#hdr").classList.add("solid");
-
-// ---------- Cursor ----------
-const c=$("#cursor");
-addEventListener("mousemove",e=>{ c.style.transform=`translate(${e.clientX}px,${e.clientY}px)`; });
-document.addEventListener("mouseover",e=>{ c.classList.toggle("big", !!e.target.closest(".card, .grid-card, .next-proj")); });
 
 // ---------- Page hero intro (inner pages) ----------
 window.heroIntro = function(){

@@ -254,8 +254,8 @@ html[data-lg="hell"] :is(#hero,#cats,.ph,.pd-hero,.next-proj){--g-clear:linear-g
 .cf button{align-self:start}
 .btn:hover, .btn.dark:hover, footer .btn.dark:hover{--b:var(--g-gold);--t:#0D0D0D;color:var(--t);background:var(--b);border-color:var(--gold);scale:1.03}
 
-/* One look for every button: clear glass + gold outline, soft gold tint on hover (light mode: Hani's pick F) */
-:root{--g-tint:var(--g-gold);--b-t:#F2F2F2;--b-th:#0D0D0D}
+/* One look for every button: clear glass + gold outline, soft gold tint on hover (Hani's picks: light mode F/F, dark mode G/F) */
+:root{--g-tint:linear-gradient(180deg,rgba(255,248,232,.97),rgba(240,217,170,.9) 48%,rgba(250,236,208,.94));--b-t:#F2F2F2;--b-th:#0D0D0D}
 html[data-lg="hell"]{--g-tint:linear-gradient(180deg,rgba(255,248,232,.95),rgba(240,217,170,.7) 48%,rgba(250,236,208,.85));--b-t:#0D0D0D;--b-th:#0D0D0D}
 html[data-lg="hell"] :is(#hero,#cats,.ph,.pd-hero,.next-proj) .btn{--g-clear:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.76) 48%,rgba(255,255,255,.86));--g-tint:linear-gradient(180deg,rgba(255,248,232,.97),rgba(240,217,170,.88) 48%,rgba(250,236,208,.93));--b-hi:#fff}
 html[data-lg] .btn.btn{--b:var(--g-clear);--t:var(--b-t);color:var(--t);background:var(--b);border-color:#CA9A41}

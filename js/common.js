@@ -124,6 +124,11 @@ window.showHere = function(){
   const v=t[LANG==="de"?0:1], h=$("#here"); if(h.textContent!==v) h.textContent=v;
 };
 
+// ---------- Filterleiste (Handy): gewählten Filter ins Bild rücken ----------
+const centerFilter = smooth => { const f=$(".filters"), b=f&&f.querySelector(".on"); if(b && f.scrollWidth>f.clientWidth) f.scrollTo({left:b.offsetLeft-(f.clientWidth-b.offsetWidth)/2, behavior:smooth&&!REDUCE?"smooth":"auto"}); };
+document.addEventListener("click",e=>{ if(e.target.closest(".filters button")) centerFilter(true); });
+addEventListener("load",()=>centerFilter(false));
+
 // ---------- Smooth scroll ----------
 if(MOTION && window.Lenis){
   gsap.registerPlugin(ScrollTrigger);

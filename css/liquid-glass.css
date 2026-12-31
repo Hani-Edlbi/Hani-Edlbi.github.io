@@ -228,8 +228,6 @@ html[data-lg="hell"] header#hdr nav a:hover{background:rgba(26,35,50,.06)}
 html[data-lg="hell"] header#hdr nav a.cur{background:rgba(26,35,50,.08);color:#1A2332}
 html[data-lg="hell"] .brand img{filter:invert(1) brightness(.25)}
 html[data-lg="hell"] .filters.lg button.on{background:#1A2332;color:#F2F2F2}
-/* Bedienelemente über Fotos bleiben hell auf dunklem Glas */
-html[data-lg="hell"] .card .no, html[data-lg="hell"] .grid-card .arrow, html[data-lg="hell"] .grid-card .badge{--glass-fill:rgba(26,35,50,.28);color:#F2F2F2}
 html[data-lg="hell"] #hero, html[data-lg="hell"] #cats, html[data-lg="hell"] .pd-hero,
 html[data-lg="hell"] .ph, html[data-lg="hell"] #fan, html[data-lg="hell"] .next-proj{--gold-l:#D9B068; --cream:#F2F2F2; --muted:#AABCCA; --bg:#1A2332; color:#F2F2F2}
 html[data-lg="hell"] #fan{background:#1A2332}
@@ -254,6 +252,26 @@ html[data-lg="hell"] footer a:hover:not(.btn){color:#D9B068}
 /* Werkzeugleiste (Suche + Filter): kein durchgehender Balken, nur schwebende Glas-Elemente */
 .toolbar{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;top:78px}
 .search.lg{border:1px solid var(--glass-hair);border-radius:999px}
-/* Elemente über Fotos: immer dunkles Glas, damit die Schrift lesbar bleibt */
-html[data-lg="weiss"] .card .no, html[data-lg="weiss"] .grid-card .arrow, html[data-lg="weiss"] .grid-card .badge{--glass-fill:rgba(26,35,50,.3)}
+/* Elemente über Fotos: immer dunkles Glas mit heller Schrift, damit alles auch auf weißen Bildern lesbar bleibt */
+html[data-lg] .card .no, html[data-lg] .grid-card .arrow, html[data-lg] .grid-card .badge{background:rgba(20,28,41,.66);color:#F2F2F2;
+  -webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%)}
+html[data-cards="apple"] .grid-card:hover .arrow{background:var(--gold);color:#0D0D0D}
+.search.lg, .filters.lg{background:rgba(20,28,41,.66);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.16)}
+html[data-lg="hell"] .search.lg, html[data-lg="hell"] .filters.lg{background:rgba(244,247,250,.8);border-color:rgba(255,255,255,.8)}
+.filters.lg button:not(.on){color:var(--cream)}
+.search.lg{box-sizing:border-box;flex-basis:280px;height:45px}
+.search input{width:0}
+.search input::placeholder{color:var(--cream);opacity:.75}
+.search .count-label{flex:none;font-size:11px;letter-spacing:.1em;white-space:nowrap;color:var(--cream);opacity:.85}
 html[data-lg="hell"] .search input{color:#0D0D0D}
+
+/* Handy: Suche und Filter als zwei gleich große Glas-Leisten; Filter in EINER Zeile, seitlich wischbar */
+@media(max-width:960px){
+  .toolbar{gap:8px;padding:8px 14px;top:calc(72px + env(safe-area-inset-top))}
+  .search.lg, .filters.lg{box-sizing:border-box;flex:1 1 100%;width:100%;max-width:none;min-width:0;height:48px;border-radius:999px}
+  .search.lg{padding:0 18px}
+  .search input{font-size:16px}
+  .filters.lg{flex-wrap:nowrap;gap:2px;padding:4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+  .filters.lg::-webkit-scrollbar, .filters.lg::before, .filters.lg::after{display:none}
+  .filters.lg button{flex:none;height:38px;padding:0 15px;white-space:nowrap;letter-spacing:.08em}
+}

@@ -19,9 +19,8 @@
   </div>
   <div class="toolbar">
     <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Projekte suchen …" aria-label="Projekte suchen"></label>
+      <input id="q" type="search" placeholder="Projekte suchen …" aria-label="Projekte suchen"><span class="count-label" id="count"></span></label>
     <div class="filters" id="filters"></div>
-    <span class="count-label" id="count"></span>
   </div>
   <div class="p-grid" id="grid"></div>
 </main>
@@ -46,7 +45,7 @@ function render(animate){
       <div class="clip"><img src="${img(p.cover)}" alt="" loading="lazy"><span class="badge">${catOf(p)}</span></div>
       <div class="row2"><div><h3>${tr(p)}</h3><small>${[p.jahr,p.ort].filter(x=>x!=="[…]").join(" · ") || metaOf(p)}</small></div><span class="arrow">→</span></div>
     </a>`).join("") : `<div class="empty">${LANG==="de"?"Keine Projekte gefunden.":"No projects found."}</div>`;
-  $("#count").textContent = list.length + (LANG==="de" ? " Projekte" : " projects");
+  $("#count").textContent = list.length + (LANG==="de" ? (list.length===1?" Projekt":" Projekte") : (list.length===1?" project":" projects"));
   if(MOTION && animate) gsap.from(".grid-card",{y:50,opacity:0,stagger:.06,duration:.9,ease:"power3.out"});
   if(window.ScrollTrigger) ScrollTrigger.refresh();
 }

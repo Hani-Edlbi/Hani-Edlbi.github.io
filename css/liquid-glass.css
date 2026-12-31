@@ -71,11 +71,13 @@ header#hdr{
 }
 header#hdr.solid{background:var(--glass-fill-strong);padding:var(--pad) var(--pad) var(--pad) 20px}
 header#hdr .brand img{width:28px;height:28px}
-header#hdr nav{gap:2px}
+header#hdr nav{gap:4px}
 header#hdr nav a{padding:9px 14px;border-radius:999px;transition:background .35s var(--ease)}
 header#hdr nav a::after{display:none}
-header#hdr nav a:hover{background:rgba(255,255,255,.08)}
-header#hdr nav a.cur{background:rgba(255,255,255,.13);color:var(--cream)}
+/* aktiv = goldene Fläche, Maus darüber = goldene Kontur */
+header#hdr nav a{transition:background .3s var(--ease),box-shadow .3s var(--ease),color .3s}
+header#hdr nav a:not(.cur):hover, header#hdr nav a:not(.cur):focus-visible{background:rgba(202,154,65,.2);box-shadow:inset 0 0 0 1.5px var(--gold)}
+header#hdr nav a.cur{background:var(--gold);color:#0D0D0D;font-weight:500}
 /* Am Computer bleibt die Leiste beim Scrollen lang; auf dem Handy siehe "Handy" unten */
 header#hdr.hide{transform:none}
 header#hdr .brand{white-space:nowrap}
@@ -224,8 +226,6 @@ html[data-lg="hell"] body::before{
 }
 html[data-lg="hell"] .lg{box-shadow: 0 12px 30px -14px rgba(26,35,50,.35), 0 2px 6px rgba(26,35,50,.08)}
 html[data-lg="hell"] #lg-edge{background:linear-gradient(rgba(232,237,242,.7), rgba(232,237,242,0))}
-html[data-lg="hell"] header#hdr nav a:hover{background:rgba(26,35,50,.06)}
-html[data-lg="hell"] header#hdr nav a.cur{background:rgba(26,35,50,.08);color:#1A2332}
 html[data-lg="hell"] .brand img{filter:invert(1) brightness(.25)}
 html[data-lg="hell"] .filters.lg button.on{background:#1A2332;color:#F2F2F2}
 html[data-lg="hell"] #hero, html[data-lg="hell"] #cats, html[data-lg="hell"] .pd-hero,
@@ -239,9 +239,12 @@ footer .foot a:hover, footer .foot-grid a:hover:not(.btn){color:var(--gold-l)}
 html[data-lg="hell"] footer{--ink:#0D0D0D}
 html[data-lg="hell"] .fan-text{text-shadow:0 0 6px var(--bg),0 0 18px var(--bg),0 0 34px var(--bg)}
 html[data-lg="hell"] :is(#loader,#curtain) img{filter:invert(1) brightness(.25)}
-html[data-lg="hell"] .btn:not(.gold,.dark){border-color:rgba(26,35,50,.55)}
-html[data-lg="hell"] :is(#hero,#cats,.ph,.pd-hero,.next-proj) .btn:not(.gold,.dark){border-color:rgba(242,242,242,.7)}
-.btn.gold, .btn.gold:hover{color:#0D0D0D}
+/* Knöpfe: goldene Kontur in beiden Modi */
+.btn, .btn.dark{border-color:var(--gold)}
+.btn.gold{color:#0D0D0D}
+html[data-lg="hell"] .btn:not(.gold,.dark):hover{background:var(--gold);border-color:var(--gold);color:#0D0D0D}
+html[data-lg="hell"] .btn.gold:hover{background:#1A2332;border-color:#1A2332;color:#F2F2F2}
+.btn.gold:hover{color:#0D0D0D}
 html[data-lg="hell"] .proto-note{background:rgba(244,247,250,.85)}
 
 /* ---------- Umschalter (nur mit ?stil=1 in der Adresse) ---------- */

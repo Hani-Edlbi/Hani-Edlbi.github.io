@@ -81,16 +81,15 @@ content:
             required: true
             pattern: ^[a-z0-9-]+$
           - name: cat
-            label: Bereich (Schlüssel aus „Bereiche“)
-            type: select
+            label: Bereich
+            description: Neue Bereiche legst du links unter „Bereiche“ an. Danach erscheinen sie hier zur Auswahl.
+            type: reference
             required: true
             options:
-              values:
-                - { value: bim, label: "BIM & Planung" }
-                - { value: entwurf, label: "Entwurf & Wettbewerb" }
-                - { value: vis, label: "Visualisierung" }
-                - { value: auto, label: "BIM-Automatisierung" }
-                - { value: modell, label: "Modellbau" }
+              collection: disciplines
+              value: '{key}'
+              label: '{title_de}'
+              search: title_de,title_en,key
           - { name: title_de, label: Titel (Deutsch), type: string, required: true }
           - { name: title_en, label: Titel (Englisch), type: string }
           - { name: meta_de, label: Kurzinfo (Deutsch), type: string }
@@ -112,22 +111,19 @@ content:
     label: Bereiche
     type: file
     path: data/disciplines.json
+    list: true
     fields:
-      - name: disciplines
-        label: Bereiche
-        type: object
-        list:
-          collapsible: { collapsed: true, summary: "{fields.title_de}" }
-        fields:
-          - name: key
-            label: Schlüssel (nicht ändern – bim, entwurf, vis, auto, modell)
-            type: string
-            required: true
-          - { name: title_de, label: Name (Deutsch), type: string }
-          - { name: title_en, label: Name (Englisch), type: string }
-          - { name: text_de, label: Kurztext (Deutsch), type: text }
-          - { name: text_en, label: Kurztext (Englisch), type: text }
-          - { name: image, label: Bild, type: image }
+      - name: key
+        label: Schlüssel
+        description: Kurzes Wort nur aus a-z, 0-9 und -, z. B. „innenraum“. Später nicht mehr ändern, die Projekte hängen daran.
+        type: string
+        required: true
+        pattern: ^[a-z0-9-]+$
+      - { name: title_de, label: Name (Deutsch), type: string, required: true }
+      - { name: title_en, label: Name (Englisch), type: string }
+      - { name: text_de, label: Kurztext (Deutsch), type: text }
+      - { name: text_en, label: Kurztext (Englisch), type: text }
+      - { name: image, label: Bild, type: image, required: true }
 
   # ---------------- Lebenslauf ----------------
   - name: cv

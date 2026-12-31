@@ -1,7 +1,7 @@
 Hani Edlbi – Portfolio-Website (Prototyp)
 
 Öffnen: Doppelklick auf index.html (Chrome oder Edge empfohlen).
-Die Seite läuft komplett offline, nur die Schriften kommen aus dem Internet.
+Die Seite läuft komplett offline, auch die Schriften liegen im Ordner fonts.
 
 Seiten:
   index.html            Startseite

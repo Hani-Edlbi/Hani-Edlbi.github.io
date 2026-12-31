@@ -6,7 +6,7 @@
   // Festgelegter Stil: Weißglas + Apple-Karten. Andere Varianten nur zum Testen über die Adresse:
   // z. B. projekte.html?stil=1 zeigt den Umschalter, ?lg=hell&cards=kachel wählt direkt eine Variante.
   const qs=new URLSearchParams(location.search);
-  const state={lg: qs.get("lg")||"weiss", cards: qs.get("cards")||"apple"};
+  const state={lg: qs.get("lg")||root.dataset.lg||"weiss", cards: qs.get("cards")||"apple"};
   const apply=()=>{root.dataset.lg=state.lg;root.dataset.cards=state.cards;
     $$("#lg-switch button").forEach(b=>b.classList.toggle("on",state[b.dataset.k]===b.dataset.v));};
   document.body.insertAdjacentHTML("beforeend",'<div id="lg-edge"></div>');
@@ -18,7 +18,7 @@
   apply();
 
   // Glas-Material auf die Bedienelemente legen (auch nach dem Neuaufbau der Karten)
-  const SEL="#hdr, .filters, .search, .card .no, .grid-card .arrow, .grid-card .badge";
+  const SEL="#hdr, .btn, .filters, .search, .card .no, .grid-card .arrow, .grid-card .badge";
   const tag=()=>$$(SEL).forEach(el=>el.classList.add("lg"));
   tag(); new MutationObserver(tag).observe(document.body,{childList:true,subtree:true});
 

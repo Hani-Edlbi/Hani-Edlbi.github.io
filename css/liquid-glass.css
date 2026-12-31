@@ -4,7 +4,7 @@
      Inhalte (Fotos) bleiben klar und scheinen durch
    - kein Glas auf Glas, Farbe sparsam (Gold nur für "aktiv")
    - Lichtkante nur an den Ecken (Spiegelung), nicht rundum
-   - konzentrische Rundungen, Navigationsleiste schrumpft beim Scrollen
+   - konzentrische Rundungen, Navigationsleiste schrumpft beim Scrollen nur auf dem Handy
    Zum Entfernen: liquid-glass.css + liquid-glass.js aus den HTML-Seiten löschen.
    ========================================================== */
 :root{
@@ -71,18 +71,83 @@ header#hdr{
 }
 header#hdr.solid{background:var(--glass-fill-strong);padding:var(--pad) var(--pad) var(--pad) 20px}
 header#hdr .brand img{width:28px;height:28px}
-header#hdr nav{gap:2px}
+header#hdr nav{gap:4px}
 header#hdr nav a{padding:9px 14px;border-radius:999px;transition:background .35s var(--ease)}
 header#hdr nav a::after{display:none}
-header#hdr nav a:hover{background:rgba(255,255,255,.08)}
-header#hdr nav a.cur{background:rgba(255,255,255,.13);color:var(--cream)}
-header#hdr .lang{margin-left:6px;border:0;background:rgba(0,0,0,.18);padding:3px}
-header#hdr .lang button{border-radius:999px;transition:background .45s var(--spring), color .3s}
-header#hdr .lang button.on{background:var(--gold);color:#0D0D0D}
-/* Wie die Tab-Bar in iOS: beim Runterscrollen zusammenziehen statt verschwinden */
-header#hdr.hide{transform:none;width:min(300px, calc(100% - 28px))}
-header#hdr.hide nav a{display:none}
-header#hdr.hide .lang{margin-left:0}
+/* aktiv = goldene Fläche, Maus darüber = goldene Kontur */
+header#hdr nav a{transition:background .3s var(--ease),box-shadow .3s var(--ease),color .3s}
+header#hdr nav a:not(.cur):hover, header#hdr nav a:not(.cur):focus-visible{background:rgba(202,154,65,.2);box-shadow:inset 0 0 0 1.5px var(--gold)}
+header#hdr nav a.cur{background:var(--gold);color:#0D0D0D;font-weight:500}
+/* Am Computer bleibt die Leiste beim Scrollen lang; auf dem Handy siehe "Handy" unten */
+header#hdr.hide{transform:none}
+header#hdr .brand{white-space:nowrap}
+header#hdr .here, header#hdr .burger{display:none}
+.flag{display:block;width:24px;height:24px;border-radius:50%;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+.lang-btn{display:flex;align-items:center;gap:4px;height:44px;padding:0 8px;margin-left:4px;border-radius:999px}
+.lang-btn>svg:last-child{width:16px;height:16px;transition:transform .3s var(--ease)}
+.lang-btn[aria-expanded="true"]>svg:last-child{transform:rotate(180deg)}
+html[lang="de"] .lang-btn .flag:nth-child(2), html[lang="en"] .lang-btn .flag:nth-child(1){display:none}
+.theme-btn{position:relative;flex:none;margin-left:4px;width:72px;height:36px;padding:0 9px;border-radius:999px;background:rgba(0,0,0,.22);display:flex;align-items:center;justify-content:space-between}
+.theme-btn svg{position:relative;width:18px;height:18px;transition:color .3s}
+.theme-btn i{position:absolute;left:3px;top:3px;width:30px;height:30px;border-radius:50%;background:var(--gold);transition:translate .45s var(--spring)}
+.theme-btn svg:nth-of-type(1){color:#0D0D0D}
+html[data-lg="hell"] .theme-btn{background:rgba(26,35,50,.12)}
+html[data-lg="hell"] .theme-btn i{translate:36px 0}
+html[data-lg="hell"] .theme-btn svg:nth-of-type(1){color:inherit}
+html[data-lg="hell"] .theme-btn svg:nth-of-type(2){color:#0D0D0D}
+:is(#hdr,#menu,#lang-menu) :is(button,a):focus-visible{outline:2px solid var(--gold-l);outline-offset:2px}
+
+/* Dunkles bzw. helles Liquid Glass für Sprachmenü und Handy-Menü */
+#menu, #lang-menu{--panel:rgba(14,21,33,.6);background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,0) 34%,rgba(255,255,255,.04)),var(--panel);
+  -webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);
+  border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 0 26px rgba(255,255,255,.07),0 24px 60px -16px rgba(0,0,0,.65)}
+html[data-lg="hell"] #menu, html[data-lg="hell"] #lang-menu{--panel:rgba(240,244,248,.62);border-color:rgba(255,255,255,.6);box-shadow:inset 0 0 26px rgba(255,255,255,.35),0 24px 60px -18px rgba(26,35,50,.45)}
+#lang-menu{position:fixed;z-index:55;width:176px;padding:6px;border-radius:24px}
+#lang-menu[hidden]{display:none}
+#lang-menu button{position:relative;z-index:4;display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border-radius:18px;font-size:14px;transition:background .3s}
+#lang-menu button:hover{background:rgba(255,255,255,.1)}
+#lang-menu button.on{background:rgba(255,255,255,.17)}
+html[data-lg="hell"] #lang-menu button.on{background:rgba(255,255,255,.8)}
+
+/* ---------- Handy ---------- */
+#menu-shade{position:fixed;inset:0;z-index:69;background:rgba(10,15,24,.34);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#menu{position:fixed;z-index:70;top:10px;right:10px;bottom:10px;width:min(300px, calc(100vw - 56px));padding:12px 22px calc(20px + env(safe-area-inset-bottom));
+  border-radius:36px;display:flex;flex-direction:column;overflow-y:auto;translate:calc(100% + 24px) 0;visibility:hidden;transition:translate .5s var(--ease),visibility .5s}
+#menu::after{inset:0}
+.menu-open #menu{translate:0 0;visibility:visible;transition:translate .5s var(--ease),visibility 0s}
+.menu-open #menu-shade{opacity:1;visibility:visible}
+html.menu-open, .menu-open body{overflow:hidden}
+#menu>*{position:relative;z-index:4}
+#menu .menu-top{display:flex;justify-content:flex-end;margin-right:-10px}
+#menu .menu-close, header#hdr .burger{width:44px;height:44px;border-radius:50%;place-items:center}
+#menu .menu-close{display:grid}
+#menu .menu-close svg, header#hdr .burger svg{width:24px;height:24px}
+#menu nav{display:flex;flex-direction:column;align-items:stretch;gap:0;margin-top:8px;letter-spacing:0}
+#menu nav a{display:flex;align-items:center;min-height:54px;padding:0 2px;border-bottom:1px solid var(--line);font:400 20px Archivo,sans-serif}
+#menu nav a::after{display:none}
+#menu nav a.cur{font-weight:500}
+#menu nav a.cur::before{content:"";width:7px;height:7px;margin-right:10px;border-radius:50%;background:var(--gold)}
+#menu .menu-foot{margin-top:auto;padding-top:28px;display:flex;align-items:center;justify-content:space-between}
+#menu .flags{display:flex;gap:4px;margin-left:-5px}
+#menu .flags button{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;opacity:.6;transition:opacity .3s}
+#menu .flags .flag{box-sizing:content-box;width:34px;height:34px;padding:2px;border:2px solid transparent;box-shadow:none;transition:border-color .3s}
+#menu .flags button.on{opacity:1}
+#menu .flags button.on .flag{border-color:var(--gold)}
+#menu .theme-btn{height:44px;width:84px;padding:0 13px}
+#menu .theme-btn i{width:38px;height:38px}
+html[data-lg="hell"] #menu .theme-btn i{translate:40px 0}
+@media(max-width:960px){
+  header#hdr, header#hdr.solid{padding:4px 4px 4px 16px;gap:0;justify-content:flex-start;top:calc(14px + env(safe-area-inset-top))}
+  header#hdr nav{margin-left:auto}
+  header#hdr nav a, header#hdr .lang-btn, header#hdr .theme-btn{display:none}
+  header#hdr .burger{display:grid}
+  header#hdr .brand{gap:10px;letter-spacing:.14em;font-size:13px}
+  header#hdr .brand img{width:26px;height:26px}
+  header#hdr.away .here{display:block;min-width:0;margin-left:10px;padding-left:10px;border-left:1px solid var(--muted);font-size:13px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header#hdr.hide{width:min(348px, calc(100% - 28px))}
+}
+@media(max-width:350px){header#hdr.away .brand img{display:none}}
+@media(prefers-reduced-motion:reduce){#menu,#menu-shade,.theme-btn i{transition:none}}
 
 /* Scroll-Kanten-Effekt: Inhalt unter der Leiste wird weich ausgeblendet */
 #lg-edge{position:fixed;left:0;right:0;top:0;height:96px;z-index:49;pointer-events:none;
@@ -101,7 +166,7 @@ html[data-cards="apple"] .card .no{position:absolute;top:var(--pad);right:var(--
   min-width:44px;height:44px;display:grid;place-items:center;border-radius:999px;color:var(--cream);font-size:14px}
 html[data-cards="apple"] .grid-card .arrow{position:absolute;top:var(--pad);right:var(--pad);z-index:4;border:0;color:var(--cream);
   transition:transform .6s var(--spring), background .4s}
-html[data-cards="apple"] .grid-card:hover .arrow{background:rgba(255,255,255,.28);color:var(--cream);transform:rotate(-45deg) scale(1.08)}
+html[data-cards="apple"] .grid-card:hover .arrow{background:rgba(255,255,255,.28);color:var(--cream);transform:scale(1.08)}
 html[data-cards="apple"] .grid-card .badge{left:var(--pad);top:var(--pad);height:44px;display:flex;align-items:center;padding:0 16px;border:0;background:var(--glass-fill);
   -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);z-index:4}
 html[data-cards="apple"] .grid-card .row2{padding:16px 6px 0}
@@ -149,7 +214,7 @@ html[data-lg="weiss"] body::before{
     radial-gradient(30vmax 26vmax at 50% 5%, rgba(80,120,190,.45), transparent 70%);
 }
 html[data-lg="hell"]{
-  --bg:#E8EDF2; --cream:#0D0D0D; --muted:#4F6172; --line:rgba(13,13,13,.14);
+  --gold-l:#86611A; --bg:#E8EDF2; --bg2:#DCE4EB; --cream:#0D0D0D; --muted:#4F6172; --line:rgba(13,13,13,.14);
   --glass-fill: rgba(255,255,255,.42); --glass-fill-strong: rgba(255,255,255,.6);
   --glass-hair: rgba(255,255,255,.5); --rim:#fff; --rim-soft:rgba(255,255,255,.7);
 }
@@ -161,16 +226,50 @@ html[data-lg="hell"] body::before{
 }
 html[data-lg="hell"] .lg{box-shadow: 0 12px 30px -14px rgba(26,35,50,.35), 0 2px 6px rgba(26,35,50,.08)}
 html[data-lg="hell"] #lg-edge{background:linear-gradient(rgba(232,237,242,.7), rgba(232,237,242,0))}
-html[data-lg="hell"] header#hdr nav a:hover{background:rgba(26,35,50,.06)}
-html[data-lg="hell"] header#hdr nav a.cur{background:rgba(26,35,50,.08);color:#1A2332}
-html[data-lg="hell"] header#hdr .lang{background:rgba(26,35,50,.06)}
 html[data-lg="hell"] .brand img{filter:invert(1) brightness(.25)}
 html[data-lg="hell"] .filters.lg button.on{background:#1A2332;color:#F2F2F2}
-/* Bedienelemente über Fotos bleiben hell auf dunklem Glas */
-html[data-lg="hell"] .card .no, html[data-lg="hell"] .grid-card .arrow, html[data-lg="hell"] .grid-card .badge{--glass-fill:rgba(26,35,50,.28);color:#F2F2F2}
 html[data-lg="hell"] #hero, html[data-lg="hell"] #cats, html[data-lg="hell"] .pd-hero,
-html[data-lg="hell"] .ph, html[data-lg="hell"] #fan{--cream:#F2F2F2; --muted:#AABCCA; --bg:#1A2332; color:#F2F2F2}
-html[data-lg="hell"] footer{background:#1A2332;color:#F2F2F2}
+html[data-lg="hell"] .ph, html[data-lg="hell"] .next-proj{--gold-l:#D9B068; --cream:#F2F2F2; --muted:#AABCCA; --bg:#1A2332; color:#F2F2F2}
+/* Einheitlich: im dunklen Modus ist auch die Fußzeile dunkel, im hellen Modus hell. Nur Abschnitte mit großem Foto bleiben dunkel getönt. */
+footer{--ink:#F2F2F2;background:var(--bg2);color:var(--ink)}
+footer .eyebrow-dark{color:var(--muted)}
+footer .foot, footer .foot-grid{border-color:var(--line)}
+footer .btn.dark:hover{background:var(--gold);border-color:var(--gold);color:#0D0D0D}
+footer .foot a:hover, footer .foot-grid a:hover:not(.btn){color:var(--gold-l)}
+html[data-lg="hell"] footer{--ink:#0D0D0D}
+html[data-lg="hell"] .fan-text{text-shadow:0 0 6px var(--bg),0 0 18px var(--bg),0 0 34px var(--bg)}
+html[data-lg="hell"] :is(#loader,#curtain) img{filter:invert(1) brightness(.25)}
+/* Knöpfe aus Liquid Glass: goldene Kontur, Lichtkante oben, weicher Schatten. --b = Glasfläche, --t = Schrift */
+:root{--g-clear:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.05) 46%,rgba(255,255,255,.13));
+  --g-gold:linear-gradient(180deg,rgba(240,208,140,.96),rgba(202,154,65,.9) 48%,rgba(219,176,92,.94));
+  --g-light:linear-gradient(180deg,rgba(250,226,172,.97),rgba(224,183,99,.92) 48%,rgba(236,200,125,.95));
+  --g-navy:linear-gradient(180deg,rgba(78,98,128,.92),rgba(26,35,50,.9) 48%,rgba(44,58,81,.92));
+  --b-hi:rgba(255,255,255,.5);--b-sh:rgba(0,0,0,.55)}
+html[data-lg="hell"]{--g-clear:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.38) 48%,rgba(255,255,255,.66));--b-hi:#fff;--b-sh:rgba(26,35,50,.34)}
+html[data-lg="hell"] :is(#hero,#cats,.ph,.pd-hero,.next-proj){--g-clear:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.08) 46%,rgba(255,255,255,.16));--b-hi:rgba(255,255,255,.5);--b-sh:rgba(0,0,0,.5)}
+.btn, .btn.dark{--b:var(--g-clear);--t:var(--cream);position:relative;color:var(--t);border:1px solid var(--gold);background:var(--b);font-weight:400;
+  -webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
+  box-shadow:inset 0 1px 1px var(--b-hi),inset 0 -8px 14px -8px var(--b-hi),inset 0 0 0 1px rgba(255,255,255,.08),0 12px 24px -12px var(--b-sh);
+  transition:scale .45s var(--spring),box-shadow .35s,color .25s}
+.cf button{align-self:start}
+.btn:hover, .btn.dark:hover, footer .btn.dark:hover{--b:var(--g-gold);--t:#0D0D0D;color:var(--t);background:var(--b);border-color:var(--gold);scale:1.03}
+
+/* One look for every button: clear glass + gold outline, soft gold tint on hover (Hani's picks: light mode F/F, dark mode G/F) */
+:root{--g-tint:linear-gradient(180deg,rgba(255,248,232,.97),rgba(240,217,170,.9) 48%,rgba(250,236,208,.94));--b-t:#F2F2F2;--b-th:#0D0D0D}
+html[data-lg="hell"]{--g-tint:linear-gradient(180deg,rgba(255,248,232,.95),rgba(240,217,170,.7) 48%,rgba(250,236,208,.85));--b-t:#0D0D0D;--b-th:#0D0D0D}
+html[data-lg="hell"] :is(#hero,#cats,.ph,.pd-hero,.next-proj) .btn{--g-clear:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.76) 48%,rgba(255,255,255,.86));--g-tint:linear-gradient(180deg,rgba(255,248,232,.97),rgba(240,217,170,.88) 48%,rgba(250,236,208,.93));--b-hi:#fff}
+html[data-lg] .btn.btn{--b:var(--g-clear);--t:var(--b-t);color:var(--t);background:var(--b);border-color:#CA9A41}
+html[data-lg] .btn.btn:hover{--b:var(--g-tint);--t:var(--b-th)}
+.btn:active{scale:.97}
+.btn:focus-visible{outline:2px solid var(--gold-l);outline-offset:3px}
+a.btn.missing{opacity:.6;scale:1}
+/* Projektseite im hellen Modus: Infokarte und runde Knöpfe aus hellem Glas */
+html[data-lg="hell"] :is(.info-card,.side-btns){--cream:#0D0D0D;--muted:#4F6172;--gold-l:#86611A;--bg:#E8EDF2;--line:rgba(13,13,13,.14);color:#0D0D0D}
+html[data-lg="hell"] :is(.info-card,.side-btns a){background:rgba(244,247,250,.8);border-color:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+html[data-lg="hell"] .info-card .facts{color:#33404F}
+html[data-lg="hell"] .info-card .acts a:hover{background:rgba(202,154,65,.2)}
+.side-btns a:hover, html[data-lg="hell"] .side-btns a:hover{background:var(--gold);color:#0D0D0D}
+html[data-lg="hell"] .proto-note{background:rgba(244,247,250,.85)}
 
 /* ---------- Umschalter (nur mit ?stil=1 in der Adresse) ---------- */
 #lg-switch{position:fixed;right:14px;bottom:14px;z-index:95;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:24px;
@@ -187,9 +286,46 @@ html[data-lg="hell"] footer{background:#1A2332;color:#F2F2F2}
 @media (prefers-reduced-motion: reduce){ body::before{animation:none} .card,.grid-card,header#hdr{transition:none} }
 
 /* Werkzeugleiste (Suche + Filter): kein durchgehender Balken, nur schwebende Glas-Elemente */
-.toolbar{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;top:78px}
+.toolbar{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;position:relative;top:auto}
 .search.lg{border:1px solid var(--glass-hair);border-radius:999px}
-/* Elemente über Fotos: immer dunkles Glas, damit die Schrift lesbar bleibt */
-html[data-lg="weiss"] .card .no, html[data-lg="weiss"] .grid-card .arrow, html[data-lg="weiss"] .grid-card .badge{--glass-fill:rgba(26,35,50,.3)}
-html[data-lg="hell"] #cursor{background:#F2F2F2}
+/* Elemente über Fotos: dunkles Glas im dunklen, helles Glas im hellen Modus; deckend genug, damit sie auf jedem Bild lesbar sind */
+html[data-lg] .card .no, html[data-lg] .grid-card .arrow, html[data-lg] .grid-card .badge{background:rgba(20,28,41,.66);color:#F2F2F2;
+  -webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%)}
+html[data-lg="hell"] .card .no, html[data-lg="hell"] .grid-card .arrow, html[data-lg="hell"] .grid-card .badge{background:rgba(248,250,252,.8);color:#0D0D0D}
+/* Projektkarten: dünner Rahmen um Bild + Titel, feine Kontur um Etikett und Pfeil; Mauszeiger = gelbes Glas ohne Schein */
+:root{--card-line:rgba(170,188,202,.6);--chip-line:rgba(242,242,242,.45);--glow:#E3CFA3}
+html[data-lg="hell"]{--card-line:#1A2332;--chip-line:rgba(26,35,50,.7);--glow:#D8C08E}
+html[data-cards="apple"] .p-grid .grid-card{box-sizing:border-box;padding:7px 7px 16px;border:1px solid var(--card-line);border-radius:calc(var(--r-out) + 6px)}
+html[data-cards="apple"] .p-grid .grid-card .clip{border-radius:calc(var(--r-out) - 2px)}
+html[data-lg] .grid-card .badge.lg, html[data-lg] .grid-card .arrow.lg{box-sizing:border-box;border:1px solid var(--chip-line)}
+html[data-lg] .grid-card .badge.lg{font-weight:700}
+html[data-lg] .grid-card .badge.lg::after, html[data-lg] .grid-card .arrow.lg::after{display:none}
+html[data-cards="apple"] .grid-card .arrow{top:calc(var(--pad) + 7px);right:calc(var(--pad) + 7px);transition:transform .6s var(--spring),box-shadow .4s,border-color .4s}
+html[data-lg] .grid-card:hover .arrow.lg{border-color:var(--glow);box-shadow:none}
+html[data-lg] .grid-card:hover .arrow.lg{background:rgba(238,198,112,.58);color:#0D0D0D;-webkit-backdrop-filter:blur(12px) saturate(25%) brightness(1.1);backdrop-filter:blur(12px) saturate(25%) brightness(1.1)}
+.search.lg, .filters.lg{background:rgba(20,28,41,.66);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.16)}
+html[data-lg="hell"] .search.lg, html[data-lg="hell"] .filters.lg{background:rgba(244,247,250,.8);border-color:rgba(255,255,255,.8)}
+.filters.lg button:not(.on){color:var(--cream)}
+/* Mauszeiger über einem Filter: goldener Ring wie in der Titelleiste */
+@media(hover:hover){html[data-lg] .filters.lg button:not(.on):hover{background:rgba(202,154,65,.16);box-shadow:inset 0 0 0 1px var(--gold)}}
+.filters.lg button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.search.lg{box-sizing:border-box;flex-basis:280px;height:45px}
+.search input{width:0}
+.search input::placeholder{color:var(--cream);opacity:.75}
+.search .count-label{flex:none;font-size:11px;letter-spacing:.1em;white-space:nowrap;color:var(--cream);opacity:.85}
 html[data-lg="hell"] .search input{color:#0D0D0D}
+
+/* Handy: Suche und Filter als zwei gleich große Glas-Leisten; Filter in EINER Zeile, seitlich wischbar */
+@media(max-width:960px){
+  .toolbar{gap:8px;padding:8px 14px}
+  .search.lg, .filters.lg{box-sizing:border-box;flex:1 1 100%;width:100%;max-width:none;min-width:0;height:48px;border-radius:999px}
+  .search.lg{padding:0 18px}
+  .search input{font-size:16px}
+  /* Kategorien als gleichmäßiges Raster: jede ein eigenes Glas-Feld, alle ohne Wischen sichtbar */
+  html[data-lg] .filters.lg{display:grid;grid-template-columns:1fr 1fr;gap:8px;height:auto;padding:0;border:0;border-radius:0;overflow:visible;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .filters.lg::before, .filters.lg::after{display:none}
+  .filters.lg button{box-sizing:border-box;height:46px;padding:0 6px;border:1px solid rgba(255,255,255,.16);background:rgba(20,28,41,.66);font-size:11.5px;letter-spacing:.03em;white-space:nowrap}
+  @media(max-width:639px){.filters.lg button:last-child:nth-child(odd){grid-column:1/-1}}
+  html[data-lg="hell"] .filters.lg button:not(.on){border-color:rgba(26,35,50,.22);background:rgba(244,247,250,.8);box-shadow:0 4px 12px -6px rgba(26,35,50,.25)}
+}
+@media(min-width:640px) and (max-width:960px){html[data-lg] .filters.lg{grid-template-columns:repeat(3,1fr)}}

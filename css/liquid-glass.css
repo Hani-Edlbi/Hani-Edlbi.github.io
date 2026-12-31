@@ -239,12 +239,32 @@ footer .foot a:hover, footer .foot-grid a:hover:not(.btn){color:var(--gold-l)}
 html[data-lg="hell"] footer{--ink:#0D0D0D}
 html[data-lg="hell"] .fan-text{text-shadow:0 0 6px var(--bg),0 0 18px var(--bg),0 0 34px var(--bg)}
 html[data-lg="hell"] :is(#loader,#curtain) img{filter:invert(1) brightness(.25)}
-/* Knöpfe: goldene Kontur in beiden Modi */
-.btn, .btn.dark{border-color:var(--gold)}
-.btn.gold{color:#0D0D0D}
-html[data-lg="hell"] .btn:not(.gold,.dark):hover{background:var(--gold);border-color:var(--gold);color:#0D0D0D}
-html[data-lg="hell"] .btn.gold:hover{background:#1A2332;border-color:#1A2332;color:#F2F2F2}
-.btn.gold:hover{color:#0D0D0D}
+/* Knöpfe aus Liquid Glass: goldene Kontur, Lichtkante oben, weicher Schatten. --b = Glasfläche, --t = Schrift */
+:root{--g-clear:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.05) 46%,rgba(255,255,255,.13));
+  --g-gold:linear-gradient(180deg,rgba(240,208,140,.96),rgba(202,154,65,.9) 48%,rgba(219,176,92,.94));
+  --g-light:linear-gradient(180deg,rgba(250,226,172,.97),rgba(224,183,99,.92) 48%,rgba(236,200,125,.95));
+  --g-navy:linear-gradient(180deg,rgba(78,98,128,.92),rgba(26,35,50,.9) 48%,rgba(44,58,81,.92));
+  --b-hi:rgba(255,255,255,.5);--b-sh:rgba(0,0,0,.55)}
+html[data-lg="hell"]{--g-clear:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.38) 48%,rgba(255,255,255,.66));--b-hi:#fff;--b-sh:rgba(26,35,50,.34)}
+html[data-lg="hell"] :is(#hero,#cats,.ph,.pd-hero,.next-proj){--g-clear:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.08) 46%,rgba(255,255,255,.16));--b-hi:rgba(255,255,255,.5);--b-sh:rgba(0,0,0,.5)}
+.btn, .btn.dark{--b:var(--g-clear);--t:var(--cream);position:relative;color:var(--t);border:1px solid var(--gold);background:var(--b);font-weight:400;
+  -webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
+  box-shadow:inset 0 1px 1px var(--b-hi),inset 0 -8px 14px -8px var(--b-hi),inset 0 0 0 1px rgba(255,255,255,.08),0 12px 24px -12px var(--b-sh);
+  transition:scale .45s var(--spring),box-shadow .35s,color .25s}
+.btn.gold{--b:var(--g-gold);--t:#0D0D0D;color:var(--t);background:var(--b)}
+.cf button{align-self:start}
+.btn:hover, .btn.dark:hover, footer .btn.dark:hover{--b:var(--g-gold);--t:#0D0D0D;color:var(--t);background:var(--b);border-color:var(--gold);scale:1.03}
+.btn.gold:hover{--b:var(--g-light);color:var(--t);background:var(--b);border-color:var(--gold)}
+html[data-lg="hell"] .btn.gold:hover{--b:var(--g-navy);--t:#F2F2F2;border-color:#1A2332}
+.btn:active{scale:.97}
+.btn:focus-visible{outline:2px solid var(--gold-l);outline-offset:3px}
+a.btn.missing{opacity:.6;scale:1}
+/* Projektseite im hellen Modus: Infokarte und runde Knöpfe aus hellem Glas */
+html[data-lg="hell"] :is(.info-card,.side-btns){--cream:#0D0D0D;--muted:#4F6172;--gold-l:#86611A;--bg:#E8EDF2;--line:rgba(13,13,13,.14);color:#0D0D0D}
+html[data-lg="hell"] :is(.info-card,.side-btns a){background:rgba(244,247,250,.8);border-color:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+html[data-lg="hell"] .info-card .facts{color:#33404F}
+html[data-lg="hell"] .info-card .acts a:hover{background:rgba(202,154,65,.2)}
+.side-btns a:hover, html[data-lg="hell"] .side-btns a:hover{background:var(--gold);color:#0D0D0D}
 html[data-lg="hell"] .proto-note{background:rgba(244,247,250,.85)}
 
 /* ---------- Umschalter (nur mit ?stil=1 in der Adresse) ---------- */
@@ -264,10 +284,11 @@ html[data-lg="hell"] .proto-note{background:rgba(244,247,250,.85)}
 /* Werkzeugleiste (Suche + Filter): kein durchgehender Balken, nur schwebende Glas-Elemente */
 .toolbar{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;top:78px}
 .search.lg{border:1px solid var(--glass-hair);border-radius:999px}
-/* Elemente über Fotos: immer dunkles Glas mit heller Schrift, damit alles auch auf weißen Bildern lesbar bleibt */
+/* Elemente über Fotos: dunkles Glas im dunklen, helles Glas im hellen Modus; deckend genug, damit sie auf jedem Bild lesbar sind */
 html[data-lg] .card .no, html[data-lg] .grid-card .arrow, html[data-lg] .grid-card .badge{background:rgba(20,28,41,.66);color:#F2F2F2;
   -webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%)}
-html[data-cards="apple"] .grid-card:hover .arrow{background:var(--gold);color:#0D0D0D}
+html[data-lg="hell"] .card .no, html[data-lg="hell"] .grid-card .arrow, html[data-lg="hell"] .grid-card .badge{background:rgba(248,250,252,.8);color:#0D0D0D}
+html[data-lg] .grid-card:hover .arrow{background:var(--gold);color:#0D0D0D}
 .search.lg, .filters.lg{background:rgba(20,28,41,.66);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.16)}
 html[data-lg="hell"] .search.lg, html[data-lg="hell"] .filters.lg{background:rgba(244,247,250,.8);border-color:rgba(255,255,255,.8)}
 .filters.lg button:not(.on){color:var(--cream)}

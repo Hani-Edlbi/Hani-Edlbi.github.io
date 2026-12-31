@@ -18,7 +18,7 @@
   apply();
 
   // Glas-Material auf die Bedienelemente legen (auch nach dem Neuaufbau der Karten)
-  const SEL="#hdr, .filters, .search, .card .no, .grid-card .arrow, .grid-card .badge";
+  const SEL="#hdr, .btn, .filters, .search, .card .no, .grid-card .arrow, .grid-card .badge";
   const tag=()=>$$(SEL).forEach(el=>el.classList.add("lg"));
   tag(); new MutationObserver(tag).observe(document.body,{childList:true,subtree:true});
 

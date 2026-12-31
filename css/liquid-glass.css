@@ -212,7 +212,7 @@ html[data-lg="weiss"] body::before{
     radial-gradient(30vmax 26vmax at 50% 5%, rgba(80,120,190,.45), transparent 70%);
 }
 html[data-lg="hell"]{
-  --gold-l:#86611A; --bg:#E8EDF2; --cream:#0D0D0D; --muted:#4F6172; --line:rgba(13,13,13,.14);
+  --gold-l:#86611A; --bg:#E8EDF2; --bg2:#DCE4EB; --cream:#0D0D0D; --muted:#4F6172; --line:rgba(13,13,13,.14);
   --glass-fill: rgba(255,255,255,.42); --glass-fill-strong: rgba(255,255,255,.6);
   --glass-hair: rgba(255,255,255,.5); --rim:#fff; --rim-soft:rgba(255,255,255,.7);
 }
@@ -229,11 +229,20 @@ html[data-lg="hell"] header#hdr nav a.cur{background:rgba(26,35,50,.08);color:#1
 html[data-lg="hell"] .brand img{filter:invert(1) brightness(.25)}
 html[data-lg="hell"] .filters.lg button.on{background:#1A2332;color:#F2F2F2}
 html[data-lg="hell"] #hero, html[data-lg="hell"] #cats, html[data-lg="hell"] .pd-hero,
-html[data-lg="hell"] .ph, html[data-lg="hell"] #fan, html[data-lg="hell"] .next-proj{--gold-l:#D9B068; --cream:#F2F2F2; --muted:#AABCCA; --bg:#1A2332; color:#F2F2F2}
-html[data-lg="hell"] #fan{background:#1A2332}
-html[data-lg="hell"] footer{--ink:#F2F2F2;background:#1A2332;color:#F2F2F2}
-html[data-lg="hell"] footer .eyebrow-dark{color:#AABCCA}
-html[data-lg="hell"] footer a:hover:not(.btn){color:#D9B068}
+html[data-lg="hell"] .ph, html[data-lg="hell"] .next-proj{--gold-l:#D9B068; --cream:#F2F2F2; --muted:#AABCCA; --bg:#1A2332; color:#F2F2F2}
+/* Einheitlich: im dunklen Modus ist auch die Fußzeile dunkel, im hellen Modus hell. Nur Abschnitte mit großem Foto bleiben dunkel getönt. */
+footer{--ink:#F2F2F2;background:var(--bg2);color:var(--ink)}
+footer .eyebrow-dark{color:var(--muted)}
+footer .foot, footer .foot-grid{border-color:var(--line)}
+footer .btn.dark:hover{background:var(--gold);border-color:var(--gold);color:#0D0D0D}
+footer .foot a:hover, footer .foot-grid a:hover:not(.btn){color:var(--gold-l)}
+html[data-lg="hell"] footer{--ink:#0D0D0D}
+html[data-lg="hell"] .fan-text{text-shadow:0 0 6px var(--bg),0 0 18px var(--bg),0 0 34px var(--bg)}
+html[data-lg="hell"] :is(#loader,#curtain) img{filter:invert(1) brightness(.25)}
+html[data-lg="hell"] .btn:not(.gold,.dark){border-color:rgba(26,35,50,.55)}
+html[data-lg="hell"] :is(#hero,#cats,.ph,.pd-hero,.next-proj) .btn:not(.gold,.dark){border-color:rgba(242,242,242,.7)}
+.btn.gold, .btn.gold:hover{color:#0D0D0D}
+html[data-lg="hell"] .proto-note{background:rgba(244,247,250,.85)}
 
 /* ---------- Umschalter (nur mit ?stil=1 in der Adresse) ---------- */
 #lg-switch{position:fixed;right:14px;bottom:14px;z-index:95;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:24px;

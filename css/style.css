@@ -331,5 +331,6 @@ form.cf{display:grid;gap:22px}
 a.missing{opacity:.45;cursor:not-allowed}
 /* Handy: nichts darf breiter als der Bildschirm werden, sonst rutscht die Titelleiste aus dem Bild */
 .pf>*,.pf-imgs>*{min-width:0}
-@media(max-width:480px){.pf h2{font-size:min(40px,9.2vw)}}
+.pf h2{font-size:clamp(30px,3.4vw,68px)}
+@media(max-width:860px){.pf h2{font-size:min(44px,9.2vw)}}
 @media(max-width:860px){.prev-next{flex-wrap:wrap;gap:12px 24px}}

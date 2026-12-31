@@ -58,7 +58,7 @@ if(f) f.innerHTML = `
     <div><div class="eyebrow-dark" data-en="Pages">Seiten</div><a href="ueber.html" data-en="About &amp; CV">Über mich &amp; Lebenslauf</a><a href="portfolio.html">Portfolio</a><a href="projekte.html" data-en="Projects">Projekte</a><a href="automatisierung.html" data-en="Automation">Automatisierung</a></div>
     <div><div class="eyebrow-dark" data-en="Downloads">Downloads</div><a href="#" data-link="cv" data-en="CV (PDF)">Lebenslauf (PDF)</a><a href="#" data-link="portfolio" data-en="Portfolio (PDF)">Portfolio (PDF)</a><span data-en="References on request">Zeugnisse auf Anfrage</span></div>
   </div>
-  <div class="foot"><span>© 2026 Hani Edlbi</span><span data-en="Built with care in Berlin">Mit Sorgfalt in Berlin gebaut</span></div>`;
+  <div class="foot"><span>© 2026 Hani Edlbi</span><a href="datenschutz.html" data-en="Privacy policy">Datenschutz</a><span data-en="Built with care in Berlin">Mit Sorgfalt in Berlin gebaut</span></div>`;
 document.body.insertAdjacentHTML("beforeend",`<div id="curtain"><img src="bilder/logo-hell.png" alt=""></div>${SITE.show_prototype_note===false?"":`<div class="proto-note" data-en="Prototype · images and text are placeholders">Prototyp · Bilder und Texte sind Platzhalter</div>`}`);
 
 // ---------- Language ----------

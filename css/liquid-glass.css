@@ -251,11 +251,15 @@ html[data-lg="hell"] :is(#hero,#cats,.ph,.pd-hero,.next-proj){--g-clear:linear-g
   -webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
   box-shadow:inset 0 1px 1px var(--b-hi),inset 0 -8px 14px -8px var(--b-hi),inset 0 0 0 1px rgba(255,255,255,.08),0 12px 24px -12px var(--b-sh);
   transition:scale .45s var(--spring),box-shadow .35s,color .25s}
-.btn.gold{--b:var(--g-gold);--t:#0D0D0D;color:var(--t);background:var(--b)}
 .cf button{align-self:start}
 .btn:hover, .btn.dark:hover, footer .btn.dark:hover{--b:var(--g-gold);--t:#0D0D0D;color:var(--t);background:var(--b);border-color:var(--gold);scale:1.03}
-.btn.gold:hover{--b:var(--g-light);color:var(--t);background:var(--b);border-color:var(--gold)}
-html[data-lg="hell"] .btn.gold:hover{--b:var(--g-navy);--t:#F2F2F2;border-color:#1A2332}
+
+/* One look for every button: clear glass + gold outline, soft gold tint on hover (light mode: Hani's pick F) */
+:root{--g-tint:var(--g-gold);--b-t:#F2F2F2;--b-th:#0D0D0D}
+html[data-lg="hell"]{--g-tint:linear-gradient(180deg,rgba(255,248,232,.95),rgba(240,217,170,.7) 48%,rgba(250,236,208,.85));--b-t:#0D0D0D;--b-th:#0D0D0D}
+html[data-lg="hell"] :is(#hero,#cats,.ph,.pd-hero,.next-proj) .btn{--g-clear:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.76) 48%,rgba(255,255,255,.86));--g-tint:linear-gradient(180deg,rgba(255,248,232,.97),rgba(240,217,170,.88) 48%,rgba(250,236,208,.93));--b-hi:#fff}
+html[data-lg] .btn.btn{--b:var(--g-clear);--t:var(--b-t);color:var(--t);background:var(--b);border-color:#CA9A41}
+html[data-lg] .btn.btn:hover{--b:var(--g-tint);--t:var(--b-th)}
 .btn:active{scale:.97}
 .btn:focus-visible{outline:2px solid var(--gold-l);outline-offset:3px}
 a.btn.missing{opacity:.6;scale:1}
@@ -282,7 +286,7 @@ html[data-lg="hell"] .proto-note{background:rgba(244,247,250,.85)}
 @media (prefers-reduced-motion: reduce){ body::before{animation:none} .card,.grid-card,header#hdr{transition:none} }
 
 /* Werkzeugleiste (Suche + Filter): kein durchgehender Balken, nur schwebende Glas-Elemente */
-.toolbar{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;top:78px}
+.toolbar{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;position:relative;top:auto}
 .search.lg{border:1px solid var(--glass-hair);border-radius:999px}
 /* Elemente über Fotos: dunkles Glas im dunklen, helles Glas im hellen Modus; deckend genug, damit sie auf jedem Bild lesbar sind */
 html[data-lg] .card .no, html[data-lg] .grid-card .arrow, html[data-lg] .grid-card .badge{background:rgba(20,28,41,.66);color:#F2F2F2;
@@ -300,7 +304,7 @@ html[data-lg="hell"] .search input{color:#0D0D0D}
 
 /* Handy: Suche und Filter als zwei gleich große Glas-Leisten; Filter in EINER Zeile, seitlich wischbar */
 @media(max-width:960px){
-  .toolbar{gap:8px;padding:8px 14px;top:calc(72px + env(safe-area-inset-top))}
+  .toolbar{gap:8px;padding:8px 14px}
   .search.lg, .filters.lg{box-sizing:border-box;flex:1 1 100%;width:100%;max-width:none;min-width:0;height:48px;border-radius:999px}
   .search.lg{padding:0 18px}
   .search input{font-size:16px}

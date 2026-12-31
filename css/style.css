@@ -371,4 +371,3 @@ html[lang="de"] .legal>[lang="en"], html[lang="en"] .legal>[lang="de"]{display:n
 .legal a{border-bottom:1px solid var(--gold)}
 .legal a:hover{color:var(--gold)}
 .legal .note{padding-left:18px;border-left:2px solid var(--gold)}
-.legal .todo{padding:2px 6px;background:var(--gold);color:#0D0D0D}

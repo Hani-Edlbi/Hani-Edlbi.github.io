@@ -4,7 +4,7 @@
      Inhalte (Fotos) bleiben klar und scheinen durch
    - kein Glas auf Glas, Farbe sparsam (Gold nur für "aktiv")
    - Lichtkante nur an den Ecken (Spiegelung), nicht rundum
-   - konzentrische Rundungen, Navigationsleiste schrumpft beim Scrollen
+   - konzentrische Rundungen, Navigationsleiste schrumpft beim Scrollen nur auf dem Handy
    Zum Entfernen: liquid-glass.css + liquid-glass.js aus den HTML-Seiten löschen.
    ========================================================== */
 :root{
@@ -79,10 +79,12 @@ header#hdr nav a.cur{background:rgba(255,255,255,.13);color:var(--cream)}
 header#hdr .lang{margin-left:6px;border:0;background:rgba(0,0,0,.18);padding:3px}
 header#hdr .lang button{border-radius:999px;transition:background .45s var(--spring), color .3s}
 header#hdr .lang button.on{background:var(--gold);color:#0D0D0D}
-/* Wie die Tab-Bar in iOS: beim Runterscrollen zusammenziehen statt verschwinden */
-header#hdr.hide{transform:none;width:min(300px, calc(100% - 28px))}
-header#hdr.hide nav a{display:none}
-header#hdr.hide .lang{margin-left:0}
+/* Beim Runterscrollen: am Computer bleibt die Leiste lang, nur auf dem Handy zieht sie sich zusammen */
+header#hdr.hide{transform:none}
+@media(max-width:860px){
+  header#hdr.hide{width:min(300px, calc(100% - 28px))}
+  header#hdr.hide .lang{margin-left:0}
+}
 
 /* Scroll-Kanten-Effekt: Inhalt unter der Leiste wird weich ausgeblendet */
 #lg-edge{position:fixed;left:0;right:0;top:0;height:96px;z-index:49;pointer-events:none;

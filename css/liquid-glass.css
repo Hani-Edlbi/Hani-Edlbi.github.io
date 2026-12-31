@@ -298,6 +298,7 @@ html[data-lg="hell"]{--card-line:#1A2332;--chip-line:rgba(26,35,50,.7);--glow:#D
 html[data-cards="apple"] .p-grid .grid-card{box-sizing:border-box;padding:7px 7px 16px;border:1px solid var(--card-line);border-radius:calc(var(--r-out) + 6px)}
 html[data-cards="apple"] .p-grid .grid-card .clip{border-radius:calc(var(--r-out) - 2px)}
 html[data-lg] .grid-card .badge.lg, html[data-lg] .grid-card .arrow.lg{box-sizing:border-box;border:1px solid var(--chip-line)}
+html[data-lg] .grid-card .badge.lg{font-weight:700}
 html[data-lg] .grid-card .badge.lg::after, html[data-lg] .grid-card .arrow.lg::after{display:none}
 html[data-cards="apple"] .grid-card .arrow{top:calc(var(--pad) + 7px);right:calc(var(--pad) + 7px);transition:transform .6s var(--spring),box-shadow .4s,border-color .4s}
 html[data-lg] .grid-card:hover .arrow.lg{border-color:var(--glow);box-shadow:none}

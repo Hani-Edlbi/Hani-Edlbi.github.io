@@ -6,7 +6,7 @@ function load(name){
   if(location.protocol.startsWith("http")){
     try{
       const x=new XMLHttpRequest(); x.open("GET","data/"+name+".json?v="+Date.now(),false); x.send();
-      if(x.status===200){ const d=JSON.parse(x.responseText); return Object.assign({}, FB[name]||{}, d||{}); }
+      if(x.status===200){ const d=JSON.parse(x.responseText); return Array.isArray(d) ? d : Object.assign({}, FB[name]||{}, d||{}); }
     }catch(e){ console.warn("data/"+name+".json not loaded", e); }
   }
   return FB[name] || {};
@@ -17,7 +17,7 @@ window.img = s => (s||"").replace(/^\//,"");
 window.SITE = load("site");
 
 // Bereiche
-const dis = (load("disciplines").disciplines || []);
+const rawDis = load("disciplines"), dis = Array.isArray(rawDis) ? rawDis : (rawDis.disciplines || []);
 window.CATS = {};
 dis.forEach(d=>{ if(d.key) CATS[d.key] = {de:d.title_de||d.key, en:d.title_en||d.title_de||d.key, sde:d.text_de||"", sen:d.text_en||d.text_de||"", img:d.image||""}; });
 

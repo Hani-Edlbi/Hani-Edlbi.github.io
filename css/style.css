@@ -133,10 +133,30 @@ nav a:hover::after{transform:scaleX(1);transform-origin:left}
 @media(max-width:860px){#about{grid-template-columns:1fr}}
 
 /* Footer */
-footer{background:var(--cream);color:var(--ink);padding:14vh 0 5vh;overflow:hidden}
-.marquee{display:flex;white-space:nowrap;font-family:Archivo;font-weight:800;font-size:clamp(60px,11vw,180px);line-height:1;text-transform:uppercase}
-.marquee span{padding-right:5vw}
-.marquee em{font-family:'Cormorant Garamond',serif;font-weight:400;letter-spacing:.06em;color:var(--gold)}
+footer{background:var(--cream);color:var(--ink);padding:9vh 0 5vh;overflow:hidden}
+/* Text, Button und Maßkette: die Marken sitzen genau auf den Kanten des Buttons */
+.foot-top{position:relative;margin:-9vh 0 -8vh;padding:13vh 4vw 11vh}
+.foot-plan{--m:linear-gradient(90deg,transparent 54%,#000 90%),linear-gradient(#000 60%,transparent);position:absolute;inset:0;background:url(../bilder/karten/06-das-hochhaus.jpg) center 40%/cover;filter:grayscale(1) invert(1) contrast(1.1);mix-blend-mode:screen;opacity:.26;-webkit-mask:var(--m);-webkit-mask-composite:source-in;mask:var(--m);mask-composite:intersect}
+html[data-lg="hell"] .foot-plan{filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply;opacity:.42}
+.foot-ask{position:relative;display:grid;grid-template-columns:max-content max-content;align-items:center;row-gap:.9vw}
+.foot-ask h2{margin:0;padding-right:clamp(28px,3.4vw,60px);font-family:Archivo;font-weight:300;font-size:clamp(28px,3.5vw,60px);line-height:1.08;letter-spacing:.01em;text-transform:uppercase}
+.foot-ask i{display:inline-block;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;letter-spacing:.12em}
+.foot-ask .btn{box-sizing:border-box;height:clamp(50px,3.7vw,64px);padding:0 clamp(28px,2.5vw,44px);font-size:clamp(14px,1.15vw,20px)}
+html[data-lg="hell"] .foot-ask .btn{--g-clear:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.76) 48%,rgba(255,255,255,.86))}
+.dim{position:relative;height:22px;background:linear-gradient(var(--gold),var(--gold)) center/100% 1.5px no-repeat}
+.dim::before,.dim::after{content:"";position:absolute;top:0;width:1.5px;height:22px;background:var(--gold);rotate:45deg}
+.dim::before{left:-.75px}
+.dim::after{right:-.75px}
+.dim-text::after{display:none}
+@media(max-width:860px){
+  .foot-plan{--m:linear-gradient(90deg,transparent 45%,#000),linear-gradient(#000 40%,transparent)}
+  .foot-ask{display:flex;flex-direction:column;align-items:flex-start;row-gap:16px}
+  .foot-ask h2{padding-right:0}
+  .foot-ask .btn{order:3;margin-top:6px}
+  .dim-text{width:100%}
+  .dim-text::after{display:block}
+  .dim-btn{display:none}
+}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;margin:10vh 4vw 0;padding-top:24px;border-top:1px solid var(--ink);font-size:14px;letter-spacing:.06em}
 .foot a:hover{color:#9A7330}
 
@@ -236,11 +256,10 @@ nav a.cur::after{transform:scaleX(1)}
 .prev-next a:hover{color:var(--gold-l)}
 
 /* ---------- Footer grid ---------- */
-.foot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:40px;margin:10vh 4vw 0;padding-top:40px;border-top:1px solid var(--ink)}
+.foot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin:8vh 4vw 0;padding-top:40px;border-top:1px solid var(--ink)}
 .foot-grid>div{display:flex;flex-direction:column;gap:10px;font-size:15px}
 .foot-grid a:hover{color:#9A7330}
 .eyebrow-dark{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#5A5A5A;margin-bottom:6px;font-weight:500}
-.foot-cta{align-self:start}
 .btn.dark{border-color:var(--ink);color:var(--ink)}
 .btn.dark:hover{background:var(--ink);color:var(--cream)}
 .foot{margin-top:40px}

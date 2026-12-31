@@ -48,12 +48,15 @@ document.body.insertAdjacentHTML("beforeend",`
   </aside>`);
 const f = $("#footer");
 if(f) f.innerHTML = `
-  <div class="marquee" id="marquee"><span data-en="New project? <em>Let's talk.</em>">Neues Projekt? <em>Sprechen wir.</em></span><span data-en="New project? <em>Let's talk.</em>">Neues Projekt? <em>Sprechen wir.</em></span></div>
+  <div class="foot-top"><div class="foot-plan" aria-hidden="true"></div><div class="foot-ask">
+    <h2 data-en="What shall we <i>build next?</i>">Was bauen wir <i>als Nächstes?</i></h2>
+    <a href="kontakt.html" class="btn dark" data-en="Write me →">Schreib mir →</a>
+    <span class="dim dim-text"></span><span class="dim dim-btn"></span>
+  </div></div>
   <div class="foot-grid">
     <div><div class="eyebrow-dark" data-en="Contact">Kontakt</div><a data-link="email" data-s="email" href="#"></a><a data-link="linkedin" href="#" target="_blank" rel="noopener">LinkedIn ↗</a><span data-s="location"></span></div>
     <div><div class="eyebrow-dark" data-en="Pages">Seiten</div><a href="ueber.html" data-en="About &amp; CV">Über mich &amp; Lebenslauf</a><a href="portfolio.html">Portfolio</a><a href="projekte.html" data-en="Projects">Projekte</a><a href="automatisierung.html" data-en="Automation">Automatisierung</a></div>
     <div><div class="eyebrow-dark" data-en="Downloads">Downloads</div><a href="#" data-link="cv" data-en="CV (PDF)">Lebenslauf (PDF)</a><a href="#" data-link="portfolio" data-en="Portfolio (PDF)">Portfolio (PDF)</a><span data-en="References on request">Zeugnisse auf Anfrage</span></div>
-    <div class="foot-cta"><a href="kontakt.html" class="btn dark" data-en="Write me →">Schreib mir →</a></div>
   </div>
   <div class="foot"><span>© 2026 Hani Edlbi</span><span data-en="Built with care in Berlin">Mit Sorgfalt in Berlin gebaut</span></div>`;
 document.body.insertAdjacentHTML("beforeend",`<div id="curtain"><img src="bilder/logo-hell.png" alt=""></div>${SITE.show_prototype_note===false?"":`<div class="proto-note" data-en="Prototype · images and text are placeholders">Prototyp · Bilder und Texte sind Platzhalter</div>`}`);
@@ -197,11 +200,6 @@ window.revealAll = function(){
     gsap.fromTo(cl,{clipPath:"inset(18% 12% 18% 12% round 6px)"},{clipPath:"inset(0% 0% 0% 0% round 6px)",ease:"none",scrollTrigger:{trigger:cl,start:"top 95%",end:"top 35%",scrub:true}});
     const im=cl.querySelector("img"); if(im) gsap.fromTo(im,{yPercent:-12},{yPercent:0,ease:"none",scrollTrigger:{trigger:cl,start:"top bottom",end:"bottom top",scrub:true}});
   });
-  // footer marquee, speeds up with scroll velocity
-  if($("#marquee")){
-    const mq=gsap.to("#marquee span",{xPercent:-100,repeat:-1,duration:18,ease:"none"});
-    ScrollTrigger.create({trigger:"#footer",start:"top bottom",end:"bottom top",onUpdate:s=>{ gsap.to(mq,{timeScale:1+Math.abs(s.getVelocity()/600),duration:.2,overwrite:true}); gsap.to(mq,{timeScale:1,duration:1,delay:.2}); }});
-  }
   addEventListener("load",()=>ScrollTrigger.refresh());
 };
 })();

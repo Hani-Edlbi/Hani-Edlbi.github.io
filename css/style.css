@@ -348,7 +348,8 @@ form.cf{display:grid;gap:22px}
 .cf select option{background:var(--bg2)}
 .cf input:focus,.cf textarea:focus,.cf select:focus{border-color:var(--gold-l)}
 .cf textarea{min-height:140px;resize:vertical}
-.cf .row2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.cf .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.cf input,.cf select,.cf textarea{box-sizing:border-box;width:100%;min-width:0}
 .cf button{justify-self:start}
 .form-msg{color:var(--gold-l);min-height:20px;font-size:14px}
 @media(max-width:860px){.contact-grid{grid-template-columns:1fr}.cf .row2{grid-template-columns:1fr}}

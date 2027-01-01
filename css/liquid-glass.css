@@ -87,7 +87,7 @@ header#hdr .here, header#hdr .burger{display:none}
 .lang-btn>svg:last-child{width:16px;height:16px;transition:transform .3s var(--ease)}
 .lang-btn[aria-expanded="true"]>svg:last-child{transform:rotate(180deg)}
 html[lang="de"] .lang-btn .flag:nth-child(2), html[lang="en"] .lang-btn .flag:nth-child(1){display:none}
-.theme-btn{position:relative;flex:none;margin-left:4px;width:72px;height:36px;padding:0 9px;border-radius:999px;background:rgba(0,0,0,.22);display:flex;align-items:center;justify-content:space-between}
+.theme-btn{position:relative;flex:none;margin:0 4px;width:72px;height:36px;padding:0 9px;border-radius:999px;background:rgba(0,0,0,.22);display:flex;align-items:center;justify-content:space-between}
 .theme-btn svg{position:relative;width:18px;height:18px;transition:color .3s}
 .theme-btn i{position:absolute;left:3px;top:3px;width:30px;height:30px;border-radius:50%;background:var(--gold);transition:translate .45s var(--spring)}
 .theme-btn svg:nth-of-type(1){color:#0D0D0D}
@@ -104,21 +104,21 @@ html[data-lg="hell"] .theme-btn svg:nth-of-type(2){color:#0D0D0D}
 html[data-lg="hell"] #menu, html[data-lg="hell"] #lang-menu{--panel:rgba(240,244,248,.62);border-color:rgba(255,255,255,.6);box-shadow:inset 0 0 26px rgba(255,255,255,.35),0 24px 60px -18px rgba(26,35,50,.45)}
 #lang-menu{position:fixed;z-index:55;width:176px;padding:6px;border-radius:24px}
 #lang-menu[hidden]{display:none}
-#lang-menu button{position:relative;z-index:4;display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border-radius:18px;font-size:14px;transition:background .3s}
+#lang-menu button{position:relative;z-index:4;display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border-radius:17px;font-size:14px;transition:background .3s}
 #lang-menu button:hover{background:rgba(255,255,255,.1)}
 #lang-menu button.on{background:rgba(255,255,255,.17)}
 html[data-lg="hell"] #lang-menu button.on{background:rgba(255,255,255,.8)}
 
 /* ---------- Handy ---------- */
 #menu-shade{position:fixed;inset:0;z-index:69;background:rgba(10,15,24,.34);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
-#menu{position:fixed;z-index:70;top:10px;right:10px;bottom:10px;width:min(300px, calc(100vw - 56px));padding:12px 22px calc(20px + env(safe-area-inset-bottom));
+#menu{position:fixed;z-index:70;top:10px;right:10px;bottom:10px;width:min(300px, calc(100vw - 56px));padding:13px 22px calc(20px + env(safe-area-inset-bottom));
   border-radius:36px;display:flex;flex-direction:column;overflow-y:auto;translate:calc(100% + 24px) 0;visibility:hidden;transition:translate .5s var(--ease),visibility .5s}
 #menu::after{inset:0}
 .menu-open #menu{translate:0 0;visibility:visible;transition:translate .5s var(--ease),visibility 0s}
 .menu-open #menu-shade{opacity:1;visibility:visible}
 html.menu-open, .menu-open body{overflow:hidden}
 #menu>*{position:relative;z-index:4}
-#menu .menu-top{display:flex;justify-content:flex-end;margin-right:-10px}
+#menu .menu-top{display:flex;justify-content:flex-end;margin-right:-9px}
 #menu .menu-close, header#hdr .burger{width:44px;height:44px;border-radius:50%;place-items:center}
 #menu .menu-close{display:grid}
 #menu .menu-close svg, header#hdr .burger svg{width:24px;height:24px}
@@ -128,12 +128,12 @@ html.menu-open, .menu-open body{overflow:hidden}
 #menu nav a.cur{font-weight:500}
 #menu nav a.cur::before{content:"";width:7px;height:7px;margin-right:10px;border-radius:50%;background:var(--gold)}
 #menu .menu-foot{margin-top:auto;padding-top:28px;display:flex;align-items:center;justify-content:space-between}
-#menu .flags{display:flex;gap:4px;margin-left:-5px}
+#menu .flags{display:flex;gap:4px;margin-left:-2px}
 #menu .flags button{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;opacity:.6;transition:opacity .3s}
 #menu .flags .flag{box-sizing:content-box;width:34px;height:34px;padding:2px;border:2px solid transparent;box-shadow:none;transition:border-color .3s}
 #menu .flags button.on{opacity:1}
 #menu .flags button.on .flag{border-color:var(--gold)}
-#menu .theme-btn{height:44px;width:84px;padding:0 13px}
+#menu .theme-btn{margin-right:0;height:44px;width:84px;padding:0 13px}
 #menu .theme-btn i{width:38px;height:38px}
 html[data-lg="hell"] #menu .theme-btn i{translate:40px 0}
 @media(max-width:960px){
@@ -295,8 +295,8 @@ html[data-lg="hell"] .card .no, html[data-lg="hell"] .grid-card .arrow, html[dat
 /* Projektkarten: dünner Rahmen um Bild + Titel, feine Kontur um Etikett und Pfeil; Mauszeiger = gelbes Glas ohne Schein */
 :root{--card-line:rgba(170,188,202,.6);--chip-line:rgba(242,242,242,.45);--glow:#E3CFA3}
 html[data-lg="hell"]{--card-line:#1A2332;--chip-line:rgba(26,35,50,.7);--glow:#D8C08E}
-html[data-cards="apple"] .p-grid .grid-card{box-sizing:border-box;padding:7px 7px 16px;border:1px solid var(--card-line);border-radius:calc(var(--r-out) + 6px)}
-html[data-cards="apple"] .p-grid .grid-card .clip{border-radius:calc(var(--r-out) - 2px)}
+html[data-cards="apple"] .p-grid .grid-card{box-sizing:border-box;padding:7px 7px 16px;border:1px solid var(--card-line);border-radius:calc(var(--r-out) + 8px)} /* innen = außen − Rahmen 1 − Abstand 7 */
+html[data-cards="apple"] .p-grid .grid-card .clip{border-radius:var(--r-out)}
 html[data-lg] .grid-card .badge.lg, html[data-lg] .grid-card .arrow.lg{box-sizing:border-box;border:1px solid var(--chip-line)}
 html[data-lg] .grid-card .badge.lg{font-weight:700}
 html[data-lg] .grid-card .badge.lg::after, html[data-lg] .grid-card .arrow.lg::after{display:none}
